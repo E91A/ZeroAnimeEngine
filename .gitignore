@@ -1,0 +1,32 @@
+# Local builds, driver caches, captures and profiling runs
+/build/
+*.pdb
+*.ilk
+*.obj
+*.exe
+*.dxil
+*.psolib
+*.log
+
+# Local editor and asset authoring files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.blend[0-9]*
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+/builder/raw/
+/builder/characters.local.txt
+
+# Developer configuration
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+Thumbs.db
+.DS_Store

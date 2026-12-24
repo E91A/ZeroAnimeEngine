@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.zaanim binary
+*.zamesh binary
+*.zarig binary
+*.zascene binary
+*.zatex binary
+*.png binary

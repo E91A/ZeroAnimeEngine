@@ -1,0 +1,520 @@
+﻿Number,District,Building,Host,Entrance x,Ground y,Entrance z,Door faces,Access,Levels,Upper destinations,Named approach,Start option
+1,Aster Market,Dawn Bakery,Marin,-8.29,0.0,-9.048,East,Street,1,,bakery,--arrival 001
+2,Aster Market,Leaf & Kettle,Ren,-8.61,0.0,-2.873,East,Street,1,,tearoom,--arrival 002
+3,Aster Market,Star Books,Ciel,-8.29,0.0,2.905,East,Street,1,,books,--arrival 003
+4,Aster Market,Star Books,Bryn,-22.52,0.0,-9.048,East,Street,1,,,--arrival 004
+5,Aster Market,Velvet Tailors,Orla,-22.74,0.0,-2.873,East,Street,1,,,--arrival 005
+6,Aster Market,The Lark Inn,Nell,-22.52,0.0,2.905,East,Stairs,2,Guest suite,inn,--arrival 006
+7,Aster Market,Iris Florist,Iris,-40.08,0.0,-8.72,East,Street,1,,florist,--arrival 007
+8,Aster Market,Hearth House,,-40.08,0.0,-4.5,East,Stairs,2,Sleeping loft,house,--arrival 008
+9,Aster Market,Leaf & Kettle,Asha,-40.08,0.0,3.02,East,Street,1,,,--arrival 009
+10,Aster Market,Velvet Tailors,Emil,8.61,0.0,-12.085,West,Street,1,,,--arrival 010
+11,Aster Market,The Lark Inn,Toma,8.29,0.0,-6.079,West,Stairs,2,Guest suite,,--arrival 011
+12,Aster Market,Iris Florist,Milo,8.61,0.0,-0.43,West,Street,1,,,--arrival 012
+13,Aster Market,Iris Florist,Estelle,22.74,0.0,-12.085,West,Street,1,,,--arrival 013
+14,Aster Market,Dawn Bakery,Cal,22.52,0.0,-6.079,West,Street,1,,,--arrival 014
+15,Aster Market,Leaf & Kettle,Faye,22.74,0.0,-0.43,West,Street,1,,,--arrival 015
+16,Aster Market,Leaf & Kettle,Ren,40.08,0.0,-12.02,West,Street,1,,,--arrival 016
+17,Aster Market,Herbalist's House,,40.08,0.0,-4.5,West,Stairs,2,Sleeping loft,,--arrival 017
+18,Aster Market,Velvet Tailors,Yuna,40.08,0.0,-0.28,West,Street,1,,,--arrival 018
+19,Astral Steps,Hearth House,,-13.73,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 019
+20,Astral Steps,Painter's House,,-21.13,4.0,-30.129,North,Stairs,2,Sleeping loft,studio,--arrival 020
+21,Astral Steps,Herbalist's House,,-28.53,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 021
+22,Astral Steps,Weaver's House,,-35.93,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 022
+23,Astral Steps,Scholar's House,,-43.33,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 023
+24,Astral Steps,Weaver's House,,13.73,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 024
+25,Astral Steps,Scholar's House,,21.13,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 025
+26,Astral Steps,Songbird House,,28.53,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 026
+27,Astral Steps,Hearth House,,35.93,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 027
+28,Astral Steps,Painter's House,,43.33,4.0,-30.129,North,Stairs,2,Sleeping loft,,--arrival 028
+29,Crown Terrace,West Guard Post,,-8.46,4.0,-37.815,South,Street,1,,,--arrival 029
+30,Crown Terrace,Watch Barracks,,-26.35,4.0,-39.0,South,Street,1,,,--arrival 030
+31,Crown Terrace,City Armory,Kael,-18.49,4.0,-52.135,East,Street,1,,,--arrival 031
+32,Crown Terrace,East Gate Office,,8.46,4.0,-37.815,South,Street,1,,,--arrival 032
+33,Crown Terrace,Royal Mint,,26.35,4.0,-39.0,South,Street,1,,,--arrival 033
+34,Crown Terrace,Crown Archives,Rhea,18.49,4.0,-52.135,West,Street,1,,,--arrival 034
+35,Crown Terrace,Hall of the Morning Star,Regent Lio,0.0,4.0,-61.0,South,Street,1,,palace,--arrival 035
+36,Crown Terrace,Herald's Office,,-23.194,4.0,-63.52,West,Street,1,,,--arrival 036
+37,Crown Terrace,Sunstone Vault,,-9.26,4.0,-55.531,South,Street,1,,,--arrival 037
+38,Crown Terrace,Royal Apothecary,,-40.563,4.0,-63.52,West,Street,1,,,--arrival 038
+39,Crown Terrace,Royal Library,Clara,-26.0,4.0,-66.5,South,Street,1,,royal_library,--arrival 039
+40,Crown Terrace,Sun Chapel,Mara,-46.1,4.0,-66.5,South,Street,1,,chapel,--arrival 040
+41,Crown Terrace,Scribe's Tower,,23.194,4.0,-63.52,East,Street,1,,,--arrival 041
+42,Crown Terrace,Moonstone Vault,,9.26,4.0,-55.531,South,Street,1,,,--arrival 042
+43,Crown Terrace,Court Jeweler,,40.563,4.0,-63.52,East,Street,1,,,--arrival 043
+44,Crown Terrace,Royal Banquet Hall,Alma,26.0,4.0,-66.5,South,Street,1,,banquet,--arrival 044
+45,Crown Terrace,Moon Embassy,Lin,46.1,4.0,-66.5,South,Street,1,,,--arrival 045
+46,Glass Quay,Ember Coffee,Sena,-12.715,0.0,46.817,East,Lift,4,Sky Cafe / Reading Room / Guest Suite,coffee,--arrival 046
+47,Glass Quay,Meridian Tickets,Rin,-12.715,0.0,57.78,East,Lift,6,Reading Room / Sky Cafe / Guest Suite / Reading Room / Sky Cafe,tickets,--arrival 047
+48,Glass Quay,24 H Care,Noel,-12.715,0.0,76.242,East,Lift,5,Clinic / Reading Room / Clinic / Clinic,pharmacy,--arrival 048
+49,Glass Quay,Nova Records,Kira,-12.715,0.0,85.114,East,Lift,9,Studio B / Reading Room / Sky Cafe / Studio B / Studio B / Reading Room / Sky Cafe / Studio B,records,--arrival 049
+50,Glass Quay,24 H Care,Maia,-26.65,0.0,46.817,East,Lift,5,Clinic / Reading Room / Clinic / Clinic,,--arrival 050
+51,Glass Quay,Nova Records,Eli,-26.65,0.0,57.78,East,Lift,9,Studio B / Reading Room / Sky Cafe / Studio B / Studio B / Reading Room / Sky Cafe / Studio B,,--arrival 051
+52,Glass Quay,Mart 365,Jae,-26.65,0.0,76.242,East,Lift,3,Sky Cafe / Reading Room,,--arrival 052
+53,Glass Quay,Comet Club,Ruby,-26.65,0.0,85.114,East,Lift,7,Studio B / Sky Cafe / Guest Suite / Studio B / Sky Cafe / Guest Suite,,--arrival 053
+54,Glass Quay,Mart 365,Nina,-40.41,0.0,46.817,East,Lift,3,Sky Cafe / Reading Room,,--arrival 054
+55,Glass Quay,Comet Club,Tess,-40.41,0.0,57.78,East,Lift,7,Studio B / Sky Cafe / Guest Suite / Studio B / Sky Cafe / Guest Suite,,--arrival 055
+56,Glass Quay,Orbit Hotel,Lucia,-40.41,0.0,76.242,East,Lift,4,Guest Suite / Guest Suite / Sky Cafe,hotel,--arrival 056
+57,Glass Quay,Star Gate,Asa,-40.41,0.0,85.114,East,Lift,5,Reading Room / Studio B / Sky Cafe / Reading Room,,--arrival 057
+58,Glass Quay,Nova Records,Viola,12.715,0.0,44.303,West,Lift,9,Studio B / Reading Room / Sky Cafe / Studio B / Studio B / Reading Room / Sky Cafe / Studio B,,--arrival 058
+59,Glass Quay,Mart 365,Hale,12.715,0.0,55.05,West,Lift,3,Sky Cafe / Reading Room,,--arrival 059
+60,Glass Quay,Comet Club,Ace,12.715,0.0,74.068,West,Lift,7,Studio B / Sky Cafe / Guest Suite / Studio B / Sky Cafe / Guest Suite,,--arrival 060
+61,Glass Quay,Orbit Hotel,Theo,12.715,0.0,83.006,West,Lift,4,Guest Suite / Guest Suite / Sky Cafe,,--arrival 061
+62,Glass Quay,Comet Club,Ruby,26.65,0.0,44.303,West,Lift,7,Studio B / Sky Cafe / Guest Suite / Studio B / Sky Cafe / Guest Suite,,--arrival 062
+63,Glass Quay,Orbit Hotel,Enya,26.65,0.0,55.05,West,Lift,4,Guest Suite / Guest Suite / Sky Cafe,,--arrival 063
+64,Glass Quay,Star Gate,Luca,26.65,0.0,74.068,West,Lift,5,Reading Room / Studio B / Sky Cafe / Reading Room,,--arrival 064
+65,Glass Quay,Ember Coffee,Dara,26.65,0.0,83.006,West,Lift,4,Sky Cafe / Reading Room / Guest Suite,,--arrival 065
+66,Glass Quay,Star Gate,Dana,40.41,0.0,44.303,West,Lift,5,Reading Room / Studio B / Sky Cafe / Reading Room,,--arrival 066
+67,Glass Quay,Ember Coffee,Finn,40.41,0.0,55.05,West,Lift,4,Sky Cafe / Reading Room / Guest Suite,,--arrival 067
+68,Glass Quay,Meridian Tickets,Ansel,40.41,0.0,74.068,West,Lift,6,Reading Room / Sky Cafe / Guest Suite / Reading Room / Sky Cafe,,--arrival 068
+69,Glass Quay,24 H Care,Sol,40.41,0.0,83.006,West,Lift,5,Clinic / Reading Room / Clinic / Clinic,,--arrival 069
+70,Glass Quay,Meridian Station,Jin,0.0,0.0,89.0,North,Street,1,,station,--arrival 070
+71,Glass Quay,Meridian Tickets,Pia,24.907,0.0,91.04,North,Lift,5,Reading Room / Sky Cafe / Guest Suite / Reading Room,,--arrival 071
+72,Glass Quay,Meridian Tickets,Rin,-21.975,0.0,91.04,North,Lift,10,Reading Room / Sky Cafe / Guest Suite / Reading Room / Sky Cafe / Guest Suite / Reading Room / Sky Cafe / Guest Suite,,--arrival 072
+73,Glass Quay,Starwater Kiosk,,-15.678,0.0,34.971,North,Street,1,,kiosk,--arrival 073
+74,Glass Quay,Starwater Kiosk,,17.683,0.0,37.343,South,Street,1,,,--arrival 074
+75,Glass Quay,Starwater Kiosk,,33.298,0.0,30.52,North,Street,1,,,--arrival 075
+76,Glass Quay,Starwater Kiosk,,-35.67,0.0,85.31,South,Street,1,,,--arrival 076
+77,Glass Quay,Meridian Observatory,Aster,-4.936,0.0,107.87,North,Lift,2,Lookout Deck,observatory,--arrival 077
+78,West Meadow,Hearth House,,-55.079,0.0,7.0,South,Stairs,2,Sleeping loft,,--arrival 078
+79,West Meadow,Herbalist's House,,-69.413,0.0,6.942,South,Stairs,2,Sleeping loft,,--arrival 079
+80,West Meadow,Songbird House,,-82.271,0.0,7.002,South,Stairs,2,Sleeping loft,,--arrival 080
+81,West Meadow,Scholar's House,,-96.02,0.0,6.797,South,Stairs,2,Sleeping loft,,--arrival 081
+82,West Meadow,Weaver's House,,-110.095,0.0,6.957,South,Stairs,2,Sleeping loft,,--arrival 082
+83,West Meadow,Weaver's House,,-123.734,0.0,6.844,South,Stairs,2,Sleeping loft,,--arrival 083
+84,West Meadow,Songbird House,,-136.479,0.0,6.91,South,Stairs,2,Sleeping loft,,--arrival 084
+85,West Meadow,Scholar's House,,-150.549,0.0,6.802,South,Stairs,2,Sleeping loft,,--arrival 085
+86,West Meadow,Scholar's House,,-163.61,0.0,6.76,South,Stairs,2,Sleeping loft,,--arrival 086
+87,West Meadow,Weaver's House,,-55.645,0.0,-6.015,South,Stairs,2,Sleeping loft,,--arrival 087
+88,West Meadow,Weaver's House,,-69.345,0.0,-5.952,South,Stairs,2,Sleeping loft,,--arrival 088
+89,West Meadow,Painter's House,,-82.422,0.0,-6.047,South,Stairs,2,Sleeping loft,,--arrival 089
+90,West Meadow,Weaver's House,,-95.824,0.0,-6.096,South,Stairs,2,Sleeping loft,,--arrival 090
+91,West Meadow,Scholar's House,,-109.907,0.0,-6.094,South,Stairs,2,Sleeping loft,,--arrival 091
+92,West Meadow,Scholar's House,,-123.301,0.0,-6.123,South,Stairs,2,Sleeping loft,,--arrival 092
+93,West Meadow,Scholar's House,,-136.86,0.0,-6.024,South,Stairs,2,Sleeping loft,,--arrival 093
+94,West Meadow,Weaver's House,,-150.014,0.0,-5.909,South,Stairs,2,Sleeping loft,,--arrival 094
+95,West Meadow,Scholar's House,,-163.725,0.0,-6.012,South,Stairs,2,Sleeping loft,,--arrival 095
+96,West Meadow,Hearth House,,-55.242,4.0,-28.872,North,Stairs,2,Sleeping loft,,--arrival 096
+97,West Meadow,Herbalist's House,,-69.468,4.0,-28.84,North,Stairs,2,Sleeping loft,,--arrival 097
+98,West Meadow,Scholar's House,,-82.493,4.0,-28.853,North,Stairs,2,Sleeping loft,,--arrival 098
+99,West Meadow,Painter's House,,-96.443,4.0,-28.944,North,Stairs,2,Sleeping loft,,--arrival 099
+100,West Meadow,Hearth House,,-109.436,4.0,-28.995,North,Stairs,2,Sleeping loft,,--arrival 100
+101,West Meadow,Weaver's House,,-123.459,4.0,-28.961,North,Stairs,2,Sleeping loft,,--arrival 101
+102,West Meadow,Scholar's House,,-136.814,4.0,-29.024,North,Stairs,2,Sleeping loft,,--arrival 102
+103,West Meadow,Hearth House,,-150.808,4.0,-28.781,North,Stairs,2,Sleeping loft,,--arrival 103
+104,West Meadow,Songbird House,,-164.211,4.0,-28.818,North,Stairs,2,Sleeping loft,,--arrival 104
+105,West Meadow,Painter's House,,-55.444,4.0,-35.131,South,Stairs,2,Sleeping loft,,--arrival 105
+106,West Meadow,Weaver's House,,-69.505,4.0,-35.02,South,Stairs,2,Sleeping loft,,--arrival 106
+107,West Meadow,Herbalist's House,,-82.701,4.0,-34.976,South,Stairs,2,Sleeping loft,,--arrival 107
+108,West Meadow,Weaver's House,,-96.198,4.0,-34.934,South,Stairs,2,Sleeping loft,,--arrival 108
+109,West Meadow,Songbird House,,-109.783,4.0,-35.116,South,Stairs,2,Sleeping loft,,--arrival 109
+110,West Meadow,Hearth House,,-123.498,4.0,-34.914,South,Stairs,2,Sleeping loft,,--arrival 110
+111,West Meadow,Weaver's House,,-137.211,4.0,-35.015,South,Stairs,2,Sleeping loft,,--arrival 111
+112,West Meadow,Hearth House,,-150.654,4.0,-35.122,South,Stairs,2,Sleeping loft,,--arrival 112
+113,West Meadow,Painter's House,,-164.421,4.0,-34.924,South,Stairs,2,Sleeping loft,,--arrival 113
+114,West Meadow,Painter's House,,-67.532,5.61,-47.698,South,Stairs,2,Sleeping loft,,--arrival 114
+115,West Meadow,Weaver's House,,-80.126,5.61,-47.731,South,Stairs,2,Sleeping loft,,--arrival 115
+116,West Meadow,Songbird House,,-92.715,5.61,-47.713,South,Stairs,2,Sleeping loft,,--arrival 116
+117,West Meadow,Songbird House,,-104.705,5.61,-47.768,South,Stairs,2,Sleeping loft,,--arrival 117
+118,West Meadow,Scholar's House,,-116.711,5.61,-47.923,South,Stairs,2,Sleeping loft,,--arrival 118
+119,West Meadow,Herbalist's House,,-128.93,5.61,-47.851,South,Stairs,2,Sleeping loft,,--arrival 119
+120,West Meadow,Weaver's House,,-141.135,5.61,-47.746,South,Stairs,2,Sleeping loft,,--arrival 120
+121,West Meadow,Painter's House,,-154.17,5.61,-47.793,South,Stairs,2,Sleeping loft,,--arrival 121
+122,West Meadow,Herbalist's House,,-166.038,5.61,-47.762,South,Stairs,2,Sleeping loft,,--arrival 122
+123,West Meadow,Painter's House,,-67.97,7.22,-60.682,South,Stairs,2,Sleeping loft,,--arrival 123
+124,West Meadow,Hearth House,,-80.327,7.22,-60.647,South,Stairs,2,Sleeping loft,,--arrival 124
+125,West Meadow,Scholar's House,,-92.332,7.22,-60.495,South,Stairs,2,Sleeping loft,,--arrival 125
+126,West Meadow,Painter's House,,-104.35,7.22,-60.518,South,Stairs,2,Sleeping loft,,--arrival 126
+127,West Meadow,Hearth House,,-116.601,7.22,-60.567,South,Stairs,2,Sleeping loft,,--arrival 127
+128,West Meadow,Songbird House,,-129.254,7.22,-60.703,South,Stairs,2,Sleeping loft,,--arrival 128
+129,West Meadow,Hearth House,,-141.433,7.22,-60.538,South,Stairs,2,Sleeping loft,,--arrival 129
+130,West Meadow,Songbird House,,-154.059,7.22,-60.572,South,Stairs,2,Sleeping loft,,--arrival 130
+131,West Meadow,Weaver's House,,-165.977,7.22,-60.504,South,Stairs,2,Sleeping loft,,--arrival 131
+132,West Meadow,Weaver's House,,-68.13,8.83,-73.515,South,Stairs,2,Sleeping loft,,--arrival 132
+133,West Meadow,Hearth House,,-80.212,8.83,-73.445,South,Stairs,2,Sleeping loft,,--arrival 133
+134,West Meadow,Songbird House,,-92.084,8.83,-73.383,South,Stairs,2,Sleeping loft,,--arrival 134
+135,West Meadow,Songbird House,,-104.525,8.83,-73.436,South,Stairs,2,Sleeping loft,,--arrival 135
+136,West Meadow,Hearth House,,-116.626,8.83,-73.39,South,Stairs,2,Sleeping loft,,--arrival 136
+137,West Meadow,Herbalist's House,,-129.484,8.83,-73.369,South,Stairs,2,Sleeping loft,,--arrival 137
+138,West Meadow,Herbalist's House,,-141.55,8.83,-73.507,South,Stairs,2,Sleeping loft,,--arrival 138
+139,West Meadow,Weaver's House,,-153.479,8.83,-73.347,South,Stairs,2,Sleeping loft,,--arrival 139
+140,West Meadow,Painter's House,,-166.0,8.83,-73.367,South,Stairs,2,Sleeping loft,,--arrival 140
+141,West Meadow,Songbird House,,-68.016,10.44,-86.316,South,Stairs,2,Sleeping loft,,--arrival 141
+142,West Meadow,Songbird House,,-79.917,10.44,-86.148,South,Stairs,2,Sleeping loft,,--arrival 142
+143,West Meadow,Songbird House,,-92.288,10.44,-86.17,South,Stairs,2,Sleeping loft,,--arrival 143
+144,West Meadow,Herbalist's House,,-104.753,10.44,-86.224,South,Stairs,2,Sleeping loft,,--arrival 144
+145,West Meadow,Herbalist's House,,-116.713,10.44,-86.116,South,Stairs,2,Sleeping loft,,--arrival 145
+146,West Meadow,Weaver's House,,-129.446,10.44,-86.311,South,Stairs,2,Sleeping loft,,--arrival 146
+147,West Meadow,Herbalist's House,,-141.52,10.44,-86.243,South,Stairs,2,Sleeping loft,,--arrival 147
+148,West Meadow,Hearth House,,-153.408,10.44,-86.341,South,Stairs,2,Sleeping loft,,--arrival 148
+149,West Meadow,Songbird House,,-165.721,10.44,-86.27,South,Stairs,2,Sleeping loft,,--arrival 149
+150,West Meadow,Painter's House,,-67.418,12.05,-99.035,South,Stairs,2,Sleeping loft,,--arrival 150
+151,West Meadow,Painter's House,,-80.146,12.05,-98.992,South,Stairs,2,Sleeping loft,,--arrival 151
+152,West Meadow,Hearth House,,-91.843,12.05,-98.885,South,Stairs,2,Sleeping loft,,--arrival 152
+153,West Meadow,Herbalist's House,,-104.962,12.05,-99.073,South,Stairs,2,Sleeping loft,,--arrival 153
+154,West Meadow,Weaver's House,,-116.881,12.05,-98.948,South,Stairs,2,Sleeping loft,,--arrival 154
+155,West Meadow,Hearth House,,-129.212,12.05,-99.054,South,Stairs,2,Sleeping loft,,--arrival 155
+156,West Meadow,Herbalist's House,,-141.552,12.05,-98.913,South,Stairs,2,Sleeping loft,,--arrival 156
+157,West Meadow,Hearth House,,-153.873,12.05,-99.008,South,Stairs,2,Sleeping loft,,--arrival 157
+158,West Meadow,Scholar's House,,-166.358,12.05,-98.998,South,Stairs,2,Sleeping loft,,--arrival 158
+159,West Meadow,Scholar's House,,-67.578,13.66,-111.893,South,Stairs,2,Sleeping loft,,--arrival 159
+160,West Meadow,Herbalist's House,,-80.166,13.66,-111.886,South,Stairs,2,Sleeping loft,,--arrival 160
+161,West Meadow,Songbird House,,-92.278,13.66,-111.768,South,Stairs,2,Sleeping loft,,--arrival 161
+162,West Meadow,Scholar's House,,-104.429,13.66,-111.844,South,Stairs,2,Sleeping loft,,--arrival 162
+163,West Meadow,Scholar's House,,-116.977,13.66,-111.776,South,Stairs,2,Sleeping loft,,--arrival 163
+164,West Meadow,Weaver's House,,-129.163,13.66,-111.904,South,Stairs,2,Sleeping loft,,--arrival 164
+165,West Meadow,Hearth House,,-141.435,13.66,-111.855,South,Stairs,2,Sleeping loft,,--arrival 165
+166,West Meadow,Herbalist's House,,-154.159,13.66,-111.873,South,Stairs,2,Sleeping loft,,--arrival 166
+167,West Meadow,Painter's House,,-166.164,13.66,-111.756,South,Stairs,2,Sleeping loft,,--arrival 167
+168,West Meadow,Weaver's House,,-68.012,15.27,-124.546,South,Stairs,2,Sleeping loft,,--arrival 168
+169,West Meadow,Scholar's House,,-80.405,15.27,-124.607,South,Stairs,2,Sleeping loft,,--arrival 169
+170,West Meadow,Painter's House,,-92.628,15.27,-124.605,South,Stairs,2,Sleeping loft,,--arrival 170
+171,West Meadow,Painter's House,,-104.902,15.27,-124.645,South,Stairs,2,Sleeping loft,,--arrival 171
+172,West Meadow,Painter's House,,-116.524,15.27,-124.557,South,Stairs,2,Sleeping loft,,--arrival 172
+173,West Meadow,Painter's House,,-129.524,15.27,-124.496,South,Stairs,2,Sleeping loft,,--arrival 173
+174,West Meadow,Hearth House,,-141.522,15.27,-124.633,South,Stairs,2,Sleeping loft,,--arrival 174
+175,West Meadow,Herbalist's House,,-153.643,15.27,-124.513,South,Stairs,2,Sleeping loft,,--arrival 175
+176,West Meadow,Painter's House,,-165.781,15.27,-124.609,South,Stairs,2,Sleeping loft,,--arrival 176
+177,West Meadow,Herbalist's House,,-67.884,16.88,-137.327,South,Stairs,2,Sleeping loft,,--arrival 177
+178,West Meadow,Painter's House,,-79.675,16.88,-137.376,South,Stairs,2,Sleeping loft,,--arrival 178
+179,West Meadow,Hearth House,,-91.856,16.88,-137.337,South,Stairs,2,Sleeping loft,,--arrival 179
+180,West Meadow,Herbalist's House,,-104.321,16.88,-137.382,South,Stairs,2,Sleeping loft,,--arrival 180
+181,West Meadow,Songbird House,,-117.242,16.88,-137.513,South,Stairs,2,Sleeping loft,,--arrival 181
+182,West Meadow,Painter's House,,-128.864,16.88,-137.311,South,Stairs,2,Sleeping loft,,--arrival 182
+183,West Meadow,Scholar's House,,-141.647,16.88,-137.283,South,Stairs,2,Sleeping loft,,--arrival 183
+184,West Meadow,Herbalist's House,,-153.803,16.88,-137.462,South,Stairs,2,Sleeping loft,,--arrival 184
+185,West Meadow,Songbird House,,-166.455,16.88,-137.303,South,Stairs,2,Sleeping loft,,--arrival 185
+186,West Meadow,Scholar's House,,-68.096,18.49,-150.08,South,Stairs,2,Sleeping loft,,--arrival 186
+187,West Meadow,Scholar's House,,-79.86,18.49,-150.261,South,Stairs,2,Sleeping loft,,--arrival 187
+188,West Meadow,Hearth House,,-92.711,18.49,-150.176,South,Stairs,2,Sleeping loft,,--arrival 188
+189,West Meadow,Painter's House,,-104.593,18.49,-150.281,South,Stairs,2,Sleeping loft,,--arrival 189
+190,West Meadow,Herbalist's House,,-117.053,18.49,-150.287,South,Stairs,2,Sleeping loft,,--arrival 190
+191,West Meadow,Painter's House,,-129.327,18.49,-150.328,South,Stairs,2,Sleeping loft,,--arrival 191
+192,West Meadow,Weaver's House,,-141.128,18.49,-150.283,South,Stairs,2,Sleeping loft,,--arrival 192
+193,West Meadow,Scholar's House,,-153.971,18.49,-150.28,South,Stairs,2,Sleeping loft,,--arrival 193
+194,West Meadow,Scholar's House,,-165.937,18.49,-150.308,South,Stairs,2,Sleeping loft,,--arrival 194
+195,West Meadow,Songbird House,,-67.353,20.1,-162.976,South,Stairs,2,Sleeping loft,,--arrival 195
+196,West Meadow,Songbird House,,-80.331,20.1,-162.944,South,Stairs,2,Sleeping loft,,--arrival 196
+197,West Meadow,Painter's House,,-92.304,20.1,-162.985,South,Stairs,2,Sleeping loft,,--arrival 197
+198,West Meadow,Scholar's House,,-104.226,20.1,-162.942,South,Stairs,2,Sleeping loft,,--arrival 198
+199,West Meadow,Herbalist's House,,-117.008,20.1,-163.108,South,Stairs,2,Sleeping loft,,--arrival 199
+200,West Meadow,Herbalist's House,,-128.831,20.1,-163.066,South,Stairs,2,Sleeping loft,,--arrival 200
+201,West Meadow,Weaver's House,,-141.27,20.1,-162.881,South,Stairs,2,Sleeping loft,,--arrival 201
+202,West Meadow,Scholar's House,,-153.885,20.1,-163.088,South,Stairs,2,Sleeping loft,,--arrival 202
+203,West Meadow,Hearth House,,-166.439,20.1,-162.886,South,Stairs,2,Sleeping loft,,--arrival 203
+204,West Meadow,Weaver's House,,-67.309,21.71,-175.799,South,Stairs,2,Sleeping loft,,--arrival 204
+205,West Meadow,Hearth House,,-79.798,21.71,-175.791,South,Stairs,2,Sleeping loft,,--arrival 205
+206,West Meadow,Weaver's House,,-92.625,21.71,-175.741,South,Stairs,2,Sleeping loft,,--arrival 206
+207,West Meadow,Weaver's House,,-104.795,21.71,-175.755,South,Stairs,2,Sleeping loft,,--arrival 207
+208,West Meadow,Scholar's House,,-116.674,21.71,-175.878,South,Stairs,2,Sleeping loft,,--arrival 208
+209,West Meadow,Hearth House,,-129.378,21.71,-175.754,South,Stairs,2,Sleeping loft,,--arrival 209
+210,West Meadow,Herbalist's House,,-141.603,21.71,-175.935,South,Stairs,2,Sleeping loft,,--arrival 210
+211,West Meadow,Hearth House,,-153.523,21.71,-175.898,South,Stairs,2,Sleeping loft,,--arrival 211
+212,West Meadow,Songbird House,,-165.782,21.71,-175.832,South,Stairs,2,Sleeping loft,,--arrival 212
+213,West Meadow,Hearth House,,-5.34,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 213
+214,West Meadow,Painter's House,,-15.106,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 214
+215,West Meadow,Herbalist's House,,-24.872,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 215
+216,West Meadow,Weaver's House,,-34.638,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 216
+217,West Meadow,Scholar's House,,-44.404,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 217
+218,West Meadow,Songbird House,,-54.17,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 218
+219,Meridian West,Meridian Gallery,,-63.336,0.0,31.274,North,Lift,5,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,gallery,--arrival 219
+220,Meridian West,Moonrise Lounge,,-80.322,0.0,30.186,North,Lift,11,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 220
+221,Meridian West,Meridian Gallery,,-96.577,0.0,30.629,North,Lift,13,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 221
+222,Meridian West,Courier Office,,-112.709,0.0,30.26,North,Lift,14,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 222
+223,Meridian West,Skyline Apartment,,-129.379,0.0,31.498,North,Lift,12,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,apartment,--arrival 223
+224,Meridian West,Canal Diner,,-147.099,0.0,30.449,North,Lift,14,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 224
+225,Meridian West,Canal Diner,,-163.336,0.0,29.866,North,Lift,14,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 225
+226,Meridian West,Courier Office,,-63.207,0.0,59.568,South,Lift,9,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 226
+227,Meridian West,Skyline Apartment,,-80.588,0.0,59.538,South,Lift,13,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 227
+228,Meridian West,Skyline Apartment,,-97.036,0.0,60.213,South,Lift,13,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 228
+229,Meridian West,Moonrise Lounge,,-113.419,0.0,59.935,South,Lift,10,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 229
+230,Meridian West,Skyline Apartment,,-129.913,0.0,59.825,South,Lift,11,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 230
+231,Meridian West,Mode Atelier,,-147.397,0.0,59.288,South,Lift,16,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 231
+232,Meridian West,Courier Office,,-162.903,0.0,60.688,South,Lift,20,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 232
+233,Meridian West,Meridian Gallery,,-62.712,0.0,72.08,North,Lift,5,Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 233
+234,Meridian West,Mode Atelier,,-79.67,0.0,72.33,North,Lift,7,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 234
+235,Meridian West,Mode Atelier,,-97.267,0.0,72.043,North,Lift,11,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 235
+236,Meridian West,Meridian Gallery,,-113.809,0.0,71.682,North,Lift,10,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 236
+237,Meridian West,Canal Diner,,-129.609,0.0,72.246,North,Lift,17,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 237
+238,Meridian West,Meridian Gallery,,-147.405,0.0,72.182,North,Lift,13,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 238
+239,Meridian West,Moonrise Lounge,,-163.717,0.0,72.923,North,Lift,19,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 239
+240,Meridian West,Meridian Gallery,,-62.623,0.0,101.554,South,Lift,13,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 240
+241,Meridian West,Courier Office,,-79.413,0.0,101.606,South,Lift,14,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 241
+242,Meridian West,Meridian Gallery,,-96.517,0.0,102.424,South,Lift,9,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 242
+243,Meridian West,Moonrise Lounge,,-112.931,0.0,102.293,South,Lift,15,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 243
+244,Meridian West,Moonrise Lounge,,-129.358,0.0,102.391,South,Lift,12,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 244
+245,Meridian West,Mode Atelier,,-146.17,0.0,101.148,South,Lift,18,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 245
+246,Meridian West,Skyline Apartment,,-162.76,0.0,102.21,South,Lift,13,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 246
+247,Meridian West,Mode Atelier,,-62.835,0.0,107.398,North,Lift,6,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 247
+248,Meridian West,Mode Atelier,,-79.847,0.0,107.566,North,Lift,13,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 248
+249,Meridian West,Skyline Apartment,,-96.182,0.0,107.159,North,Lift,13,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 249
+250,Meridian West,Moonrise Lounge,,-112.724,0.0,107.919,North,Lift,11,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 250
+251,Meridian West,Mode Atelier,,-130.156,0.0,107.755,North,Lift,16,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 251
+252,Meridian West,Canal Diner,,-147.204,0.0,107.652,North,Lift,11,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 252
+253,Meridian West,Mode Atelier,,-163.303,0.0,106.986,North,Lift,18,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 253
+254,Meridian West,Skyline Apartment,,-63.227,0.0,136.837,South,Lift,8,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 254
+255,Meridian West,Mode Atelier,,-79.569,0.0,137.462,South,Lift,8,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 255
+256,Meridian West,Mode Atelier,,-96.738,0.0,137.277,South,Lift,11,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 256
+257,Meridian West,Courier Office,,-113.867,0.0,137.271,South,Lift,16,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 257
+258,Meridian West,Canal Diner,,-130.434,0.0,137.42,South,Lift,14,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 258
+259,Meridian West,Courier Office,,-146.685,0.0,137.45,South,Lift,15,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 259
+260,Meridian West,Mode Atelier,,-163.044,0.0,137.43,South,Lift,18,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 260
+261,Meridian West,Meridian Gallery,,-63.596,0.0,142.529,North,Lift,8,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 261
+262,Meridian West,Courier Office,,-79.343,0.0,142.139,North,Lift,9,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 262
+263,Meridian West,Courier Office,,-96.458,0.0,142.135,North,Lift,8,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 263
+264,Meridian West,Skyline Apartment,,-112.65,0.0,142.571,North,Lift,16,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 264
+265,Meridian West,Mode Atelier,,-129.394,0.0,142.943,North,Lift,16,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 265
+266,Meridian West,Courier Office,,-147.291,0.0,142.5,North,Lift,18,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 266
+267,Meridian West,Canal Diner,,-163.782,0.0,142.681,North,Lift,19,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 267
+268,Meridian West,Courier Office,,-62.728,0.0,173.016,South,Lift,9,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 268
+269,Meridian West,Moonrise Lounge,,-79.563,0.0,172.262,South,Lift,8,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 269
+270,Meridian West,Skyline Apartment,,-96.414,0.0,172.923,South,Lift,11,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 270
+271,Meridian West,Canal Diner,,-113.094,0.0,172.761,South,Lift,14,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 271
+272,Meridian West,Moonrise Lounge,,-130.15,0.0,171.904,South,Lift,16,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 272
+273,Meridian West,Canal Diner,,-146.61,0.0,171.922,South,Lift,16,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 273
+274,Meridian West,Courier Office,,-162.871,0.0,171.93,South,Lift,13,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 274
+275,Meridian West,Meridian Gallery,,-63.373,0.0,177.403,North,Lift,6,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 275
+276,Meridian West,Meridian Gallery,,-80.09,0.0,177.052,North,Lift,9,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 276
+277,Meridian West,Meridian Gallery,,-97.138,0.0,177.992,North,Lift,14,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 277
+278,Meridian West,Meridian Gallery,,-113.925,0.0,177.499,North,Lift,9,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 278
+279,Meridian West,Skyline Apartment,,-130.654,0.0,177.711,North,Lift,13,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 279
+280,Meridian West,Courier Office,,-147.282,0.0,177.975,North,Lift,15,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 280
+281,Meridian West,Mode Atelier,,-163.657,0.0,177.973,North,Lift,15,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 281
+282,Linden Hills,Weaver's House,,55.86,0.0,6.909,South,Stairs,2,Sleeping loft,,--arrival 282
+283,Linden Hills,Painter's House,,69.37,0.0,6.797,South,Stairs,2,Sleeping loft,,--arrival 283
+284,Linden Hills,Songbird House,,82.423,0.0,6.932,South,Stairs,2,Sleeping loft,,--arrival 284
+285,Linden Hills,Hearth House,,95.745,0.0,6.935,South,Stairs,2,Sleeping loft,,--arrival 285
+286,Linden Hills,Hearth House,,109.373,0.0,6.855,South,Stairs,2,Sleeping loft,,--arrival 286
+287,Linden Hills,Weaver's House,,123.304,0.0,6.789,South,Stairs,2,Sleeping loft,,--arrival 287
+288,Linden Hills,Hearth House,,136.866,0.0,6.78,South,Stairs,2,Sleeping loft,,--arrival 288
+289,Linden Hills,Herbalist's House,,150.286,0.0,6.8,South,Stairs,2,Sleeping loft,,--arrival 289
+290,Linden Hills,Hearth House,,164.331,0.0,6.95,South,Stairs,2,Sleeping loft,,--arrival 290
+291,Linden Hills,Songbird House,,55.833,0.0,-5.96,South,Stairs,2,Sleeping loft,,--arrival 291
+292,Linden Hills,Scholar's House,,69.262,0.0,-5.962,South,Stairs,2,Sleeping loft,,--arrival 292
+293,Linden Hills,Scholar's House,,82.397,0.0,-6.067,South,Stairs,2,Sleeping loft,,--arrival 293
+294,Linden Hills,Weaver's House,,95.864,0.0,-6.131,South,Stairs,2,Sleeping loft,,--arrival 294
+295,Linden Hills,Scholar's House,,109.947,0.0,-5.968,South,Stairs,2,Sleeping loft,,--arrival 295
+296,Linden Hills,Weaver's House,,123.666,0.0,-5.982,South,Stairs,2,Sleeping loft,,--arrival 296
+297,Linden Hills,Weaver's House,,137.003,0.0,-5.917,South,Stairs,2,Sleeping loft,,--arrival 297
+298,Linden Hills,Painter's House,,150.395,0.0,-6.073,South,Stairs,2,Sleeping loft,,--arrival 298
+299,Linden Hills,Herbalist's House,,163.832,0.0,-6.012,South,Stairs,2,Sleeping loft,,--arrival 299
+300,Linden Hills,Hearth House,,55.462,4.0,-28.888,North,Stairs,2,Sleeping loft,,--arrival 300
+301,Linden Hills,Painter's House,,68.732,4.0,-28.895,North,Stairs,2,Sleeping loft,,--arrival 301
+302,Linden Hills,Weaver's House,,82.419,4.0,-28.843,North,Stairs,2,Sleeping loft,,--arrival 302
+303,Linden Hills,Herbalist's House,,96.605,4.0,-28.877,North,Stairs,2,Sleeping loft,,--arrival 303
+304,Linden Hills,Weaver's House,,109.498,4.0,-28.952,North,Stairs,2,Sleeping loft,,--arrival 304
+305,Linden Hills,Herbalist's House,,123.019,4.0,-28.934,North,Stairs,2,Sleeping loft,,--arrival 305
+306,Linden Hills,Herbalist's House,,137.263,4.0,-28.857,North,Stairs,2,Sleeping loft,,--arrival 306
+307,Linden Hills,Painter's House,,150.828,4.0,-28.833,North,Stairs,2,Sleeping loft,,--arrival 307
+308,Linden Hills,Scholar's House,,163.696,4.0,-28.845,North,Stairs,2,Sleeping loft,,--arrival 308
+309,Linden Hills,Songbird House,,55.633,4.0,-35.028,South,Stairs,2,Sleeping loft,,--arrival 309
+310,Linden Hills,Herbalist's House,,68.603,4.0,-35.005,South,Stairs,2,Sleeping loft,,--arrival 310
+311,Linden Hills,Hearth House,,82.485,4.0,-35.01,South,Stairs,2,Sleeping loft,,--arrival 311
+312,Linden Hills,Herbalist's House,,96.07,4.0,-35.073,South,Stairs,2,Sleeping loft,,--arrival 312
+313,Linden Hills,Songbird House,,110.117,4.0,-35.024,South,Stairs,2,Sleeping loft,,--arrival 313
+314,Linden Hills,Weaver's House,,123.448,4.0,-34.937,South,Stairs,2,Sleeping loft,,--arrival 314
+315,Linden Hills,Herbalist's House,,136.867,4.0,-34.884,South,Stairs,2,Sleeping loft,,--arrival 315
+316,Linden Hills,Painter's House,,150.139,4.0,-35.139,South,Stairs,2,Sleeping loft,,--arrival 316
+317,Linden Hills,Songbird House,,163.646,4.0,-35.096,South,Stairs,2,Sleeping loft,,--arrival 317
+318,Linden Hills,Hearth House,,67.449,5.61,-47.725,South,Stairs,2,Sleeping loft,,--arrival 318
+319,Linden Hills,Weaver's House,,80.397,5.61,-47.91,South,Stairs,2,Sleeping loft,,--arrival 319
+320,Linden Hills,Weaver's House,,91.99,5.61,-47.699,South,Stairs,2,Sleeping loft,,--arrival 320
+321,Linden Hills,Scholar's House,,104.134,5.61,-47.733,South,Stairs,2,Sleeping loft,,--arrival 321
+322,Linden Hills,Herbalist's House,,116.946,5.61,-47.815,South,Stairs,2,Sleeping loft,,--arrival 322
+323,Linden Hills,Herbalist's House,,129.569,5.61,-47.824,South,Stairs,2,Sleeping loft,,--arrival 323
+324,Linden Hills,Painter's House,,141.459,5.61,-47.896,South,Stairs,2,Sleeping loft,,--arrival 324
+325,Linden Hills,Weaver's House,,153.474,5.61,-47.86,South,Stairs,2,Sleeping loft,,--arrival 325
+326,Linden Hills,Painter's House,,165.81,5.61,-47.723,South,Stairs,2,Sleeping loft,,--arrival 326
+327,Linden Hills,Herbalist's House,,68.037,7.22,-60.634,South,Stairs,2,Sleeping loft,,--arrival 327
+328,Linden Hills,Songbird House,,80.074,7.22,-60.565,South,Stairs,2,Sleeping loft,,--arrival 328
+329,Linden Hills,Herbalist's House,,92.231,7.22,-60.614,South,Stairs,2,Sleeping loft,,--arrival 329
+330,Linden Hills,Painter's House,,104.57,7.22,-60.588,South,Stairs,2,Sleeping loft,,--arrival 330
+331,Linden Hills,Scholar's House,,116.546,7.22,-60.607,South,Stairs,2,Sleeping loft,,--arrival 331
+332,Linden Hills,Scholar's House,,129.345,7.22,-60.675,South,Stairs,2,Sleeping loft,,--arrival 332
+333,Linden Hills,Painter's House,,141.581,7.22,-60.735,South,Stairs,2,Sleeping loft,,--arrival 333
+334,Linden Hills,Hearth House,,153.967,7.22,-60.581,South,Stairs,2,Sleeping loft,,--arrival 334
+335,Linden Hills,Hearth House,,165.706,7.22,-60.535,South,Stairs,2,Sleeping loft,,--arrival 335
+336,Linden Hills,Herbalist's House,,68.01,8.83,-73.383,South,Stairs,2,Sleeping loft,,--arrival 336
+337,Linden Hills,Painter's House,,80.15,8.83,-73.507,South,Stairs,2,Sleeping loft,,--arrival 337
+338,Linden Hills,Songbird House,,91.831,8.83,-73.301,South,Stairs,2,Sleeping loft,,--arrival 338
+339,Linden Hills,Herbalist's House,,104.332,8.83,-73.433,South,Stairs,2,Sleeping loft,,--arrival 339
+340,Linden Hills,Hearth House,,116.446,8.83,-73.449,South,Stairs,2,Sleeping loft,,--arrival 340
+341,Linden Hills,Weaver's House,,129.05,8.83,-73.29,South,Stairs,2,Sleeping loft,,--arrival 341
+342,Linden Hills,Painter's House,,141.437,8.83,-73.35,South,Stairs,2,Sleeping loft,,--arrival 342
+343,Linden Hills,Weaver's House,,153.739,8.83,-73.436,South,Stairs,2,Sleeping loft,,--arrival 343
+344,Linden Hills,Songbird House,,165.655,8.83,-73.39,South,Stairs,2,Sleeping loft,,--arrival 344
+345,Linden Hills,Scholar's House,,67.874,10.44,-86.331,South,Stairs,2,Sleeping loft,,--arrival 345
+346,Linden Hills,Painter's House,,80.377,10.44,-86.299,South,Stairs,2,Sleeping loft,,--arrival 346
+347,Linden Hills,Weaver's House,,91.861,10.44,-86.235,South,Stairs,2,Sleeping loft,,--arrival 347
+348,Linden Hills,Hearth House,,104.228,10.44,-86.333,South,Stairs,2,Sleeping loft,,--arrival 348
+349,Linden Hills,Songbird House,,117.045,10.44,-86.196,South,Stairs,2,Sleeping loft,,--arrival 349
+350,Linden Hills,Painter's House,,129.136,10.44,-86.104,South,Stairs,2,Sleeping loft,,--arrival 350
+351,Linden Hills,Scholar's House,,141.019,10.44,-86.09,South,Stairs,2,Sleeping loft,,--arrival 351
+352,Linden Hills,Scholar's House,,154.061,10.44,-86.218,South,Stairs,2,Sleeping loft,,--arrival 352
+353,Linden Hills,Herbalist's House,,166.031,10.44,-86.296,South,Stairs,2,Sleeping loft,,--arrival 353
+354,Linden Hills,Scholar's House,,67.852,12.05,-98.998,South,Stairs,2,Sleeping loft,,--arrival 354
+355,Linden Hills,Painter's House,,79.933,12.05,-98.977,South,Stairs,2,Sleeping loft,,--arrival 355
+356,Linden Hills,Hearth House,,91.843,12.05,-99.081,South,Stairs,2,Sleeping loft,,--arrival 356
+357,Linden Hills,Painter's House,,104.908,12.05,-98.971,South,Stairs,2,Sleeping loft,,--arrival 357
+358,Linden Hills,Painter's House,,116.51,12.05,-99.023,South,Stairs,2,Sleeping loft,,--arrival 358
+359,Linden Hills,Songbird House,,128.783,12.05,-98.969,South,Stairs,2,Sleeping loft,,--arrival 359
+360,Linden Hills,Hearth House,,141.599,12.05,-98.977,South,Stairs,2,Sleeping loft,,--arrival 360
+361,Linden Hills,Weaver's House,,153.891,12.05,-99.118,South,Stairs,2,Sleeping loft,,--arrival 361
+362,Linden Hills,Scholar's House,,165.929,12.05,-99.123,South,Stairs,2,Sleeping loft,,--arrival 362
+363,Linden Hills,Hearth House,,67.691,13.66,-111.904,South,Stairs,2,Sleeping loft,,--arrival 363
+364,Linden Hills,Scholar's House,,80.338,13.66,-111.764,South,Stairs,2,Sleeping loft,,--arrival 364
+365,Linden Hills,Painter's House,,92.364,13.66,-111.723,South,Stairs,2,Sleeping loft,,--arrival 365
+366,Linden Hills,Hearth House,,104.574,13.66,-111.89,South,Stairs,2,Sleeping loft,,--arrival 366
+367,Linden Hills,Hearth House,,116.729,13.66,-111.813,South,Stairs,2,Sleeping loft,,--arrival 367
+368,Linden Hills,Songbird House,,129.133,13.66,-111.819,South,Stairs,2,Sleeping loft,,--arrival 368
+369,Linden Hills,Songbird House,,141.826,13.66,-111.723,South,Stairs,2,Sleeping loft,,--arrival 369
+370,Linden Hills,Hearth House,,153.332,13.66,-111.894,South,Stairs,2,Sleeping loft,,--arrival 370
+371,Linden Hills,Scholar's House,,165.809,13.66,-111.918,South,Stairs,2,Sleeping loft,,--arrival 371
+372,Linden Hills,Herbalist's House,,67.458,15.27,-124.587,South,Stairs,2,Sleeping loft,,--arrival 372
+373,Linden Hills,Weaver's House,,79.996,15.27,-124.548,South,Stairs,2,Sleeping loft,,--arrival 373
+374,Linden Hills,Herbalist's House,,92.049,15.27,-124.633,South,Stairs,2,Sleeping loft,,--arrival 374
+375,Linden Hills,Painter's House,,104.991,15.27,-124.698,South,Stairs,2,Sleeping loft,,--arrival 375
+376,Linden Hills,Herbalist's House,,117.035,15.27,-124.633,South,Stairs,2,Sleeping loft,,--arrival 376
+377,Linden Hills,Scholar's House,,128.995,15.27,-124.618,South,Stairs,2,Sleeping loft,,--arrival 377
+378,Linden Hills,Painter's House,,141.658,15.27,-124.532,South,Stairs,2,Sleeping loft,,--arrival 378
+379,Linden Hills,Hearth House,,153.78,15.27,-124.663,South,Stairs,2,Sleeping loft,,--arrival 379
+380,Linden Hills,Weaver's House,,166.12,15.27,-124.693,South,Stairs,2,Sleeping loft,,--arrival 380
+381,Linden Hills,Scholar's House,,67.544,16.88,-137.298,South,Stairs,2,Sleeping loft,,--arrival 381
+382,Linden Hills,Scholar's House,,80.397,16.88,-137.397,South,Stairs,2,Sleeping loft,,--arrival 382
+383,Linden Hills,Songbird House,,92.654,16.88,-137.338,South,Stairs,2,Sleeping loft,,--arrival 383
+384,Linden Hills,Songbird House,,104.383,16.88,-137.505,South,Stairs,2,Sleeping loft,,--arrival 384
+385,Linden Hills,Hearth House,,116.718,16.88,-137.323,South,Stairs,2,Sleeping loft,,--arrival 385
+386,Linden Hills,Painter's House,,129.251,16.88,-137.508,South,Stairs,2,Sleeping loft,,--arrival 386
+387,Linden Hills,Herbalist's House,,141.515,16.88,-137.319,South,Stairs,2,Sleeping loft,,--arrival 387
+388,Linden Hills,Weaver's House,,153.666,16.88,-137.532,South,Stairs,2,Sleeping loft,,--arrival 388
+389,Linden Hills,Herbalist's House,,166.133,16.88,-137.409,South,Stairs,2,Sleeping loft,,--arrival 389
+390,Linden Hills,Herbalist's House,,67.809,18.49,-150.204,South,Stairs,2,Sleeping loft,,--arrival 390
+391,Linden Hills,Weaver's House,,79.677,18.49,-150.095,South,Stairs,2,Sleeping loft,,--arrival 391
+392,Linden Hills,Herbalist's House,,91.849,18.49,-150.153,South,Stairs,2,Sleeping loft,,--arrival 392
+393,Linden Hills,Hearth House,,104.542,18.49,-150.158,South,Stairs,2,Sleeping loft,,--arrival 393
+394,Linden Hills,Hearth House,,116.855,18.49,-150.161,South,Stairs,2,Sleeping loft,,--arrival 394
+395,Linden Hills,Weaver's House,,129.497,18.49,-150.292,South,Stairs,2,Sleeping loft,,--arrival 395
+396,Linden Hills,Hearth House,,141.874,18.49,-150.297,South,Stairs,2,Sleeping loft,,--arrival 396
+397,Linden Hills,Hearth House,,153.63,18.49,-150.122,South,Stairs,2,Sleeping loft,,--arrival 397
+398,Linden Hills,Painter's House,,165.698,18.49,-150.27,South,Stairs,2,Sleeping loft,,--arrival 398
+399,Linden Hills,Herbalist's House,,67.296,20.1,-163.054,South,Stairs,2,Sleeping loft,,--arrival 399
+400,Linden Hills,Hearth House,,79.856,20.1,-162.951,South,Stairs,2,Sleeping loft,,--arrival 400
+401,Linden Hills,Hearth House,,92.69,20.1,-163.109,South,Stairs,2,Sleeping loft,,--arrival 401
+402,Linden Hills,Songbird House,,104.589,20.1,-162.901,South,Stairs,2,Sleeping loft,,--arrival 402
+403,Linden Hills,Songbird House,,116.939,20.1,-163.085,South,Stairs,2,Sleeping loft,,--arrival 403
+404,Linden Hills,Songbird House,,129.464,20.1,-163.096,South,Stairs,2,Sleeping loft,,--arrival 404
+405,Linden Hills,Painter's House,,141.061,20.1,-162.949,South,Stairs,2,Sleeping loft,,--arrival 405
+406,Linden Hills,Scholar's House,,153.414,20.1,-162.976,South,Stairs,2,Sleeping loft,,--arrival 406
+407,Linden Hills,Weaver's House,,166.077,20.1,-163.107,South,Stairs,2,Sleeping loft,,--arrival 407
+408,Linden Hills,Herbalist's House,,67.735,21.71,-175.845,South,Stairs,2,Sleeping loft,,--arrival 408
+409,Linden Hills,Herbalist's House,,79.719,21.71,-175.815,South,Stairs,2,Sleeping loft,,--arrival 409
+410,Linden Hills,Weaver's House,,92.415,21.71,-175.816,South,Stairs,2,Sleeping loft,,--arrival 410
+411,Linden Hills,Scholar's House,,104.584,21.71,-175.727,South,Stairs,2,Sleeping loft,,--arrival 411
+412,Linden Hills,Herbalist's House,,116.885,21.71,-175.699,South,Stairs,2,Sleeping loft,,--arrival 412
+413,Linden Hills,Scholar's House,,128.767,21.71,-175.805,South,Stairs,2,Sleeping loft,,--arrival 413
+414,Linden Hills,Hearth House,,141.018,21.71,-175.877,South,Stairs,2,Sleeping loft,,--arrival 414
+415,Linden Hills,Painter's House,,153.339,21.71,-175.812,South,Stairs,2,Sleeping loft,,--arrival 415
+416,Linden Hills,Hearth House,,166.171,21.71,-175.935,South,Stairs,2,Sleeping loft,,--arrival 416
+417,Linden Hills,Hearth House,,5.34,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 417
+418,Linden Hills,Painter's House,,15.106,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 418
+419,Linden Hills,Herbalist's House,,24.872,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 419
+420,Linden Hills,Weaver's House,,34.638,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 420
+421,Linden Hills,Scholar's House,,44.404,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 421
+422,Linden Hills,Songbird House,,54.17,4.0,-97.09,South,Stairs,2,Sleeping loft,,--arrival 422
+423,Meridian East,Moonrise Lounge,,62.693,0.0,29.929,North,Lift,5,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 423
+424,Meridian East,Meridian Gallery,,79.511,0.0,30.509,North,Lift,7,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 424
+425,Meridian East,Meridian Gallery,,96.142,0.0,31.056,North,Lift,12,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 425
+426,Meridian East,Moonrise Lounge,,114.086,0.0,30.048,North,Lift,11,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 426
+427,Meridian East,Meridian Gallery,,129.499,0.0,31.017,North,Lift,14,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 427
+428,Meridian East,Meridian Gallery,,146.99,0.0,30.015,North,Lift,15,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 428
+429,Meridian East,Courier Office,,163.431,0.0,31.359,North,Lift,19,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 429
+430,Meridian East,Meridian Gallery,,62.467,0.0,60.606,South,Lift,6,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 430
+431,Meridian East,Canal Diner,,79.142,0.0,59.724,South,Lift,13,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 431
+432,Meridian East,Courier Office,,96.105,0.0,60.595,South,Lift,9,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 432
+433,Meridian East,Moonrise Lounge,,112.812,0.0,60.807,South,Lift,16,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 433
+434,Meridian East,Mode Atelier,,130.785,0.0,60.699,South,Lift,12,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 434
+435,Meridian East,Canal Diner,,146.367,0.0,59.964,South,Lift,15,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 435
+436,Meridian East,Mode Atelier,,162.765,0.0,60.319,South,Lift,19,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 436
+437,Meridian East,Canal Diner,,63.461,0.0,72.334,North,Lift,9,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 437
+438,Meridian East,Moonrise Lounge,,80.378,0.0,72.771,North,Lift,9,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 438
+439,Meridian East,Meridian Gallery,,96.339,0.0,73.121,North,Lift,8,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 439
+440,Meridian East,Courier Office,,113.588,0.0,72.679,North,Lift,10,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 440
+441,Meridian East,Mode Atelier,,130.217,0.0,72.368,North,Lift,16,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 441
+442,Meridian East,Moonrise Lounge,,146.226,0.0,71.96,North,Lift,12,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 442
+443,Meridian East,Meridian Gallery,,163.292,0.0,71.726,North,Lift,18,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 443
+444,Meridian East,Moonrise Lounge,,63.347,0.0,102.169,South,Lift,6,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 444
+445,Meridian East,Skyline Apartment,,79.244,0.0,102.382,South,Lift,7,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 445
+446,Meridian East,Mode Atelier,,96.865,0.0,102.365,South,Lift,8,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 446
+447,Meridian East,Moonrise Lounge,,112.895,0.0,102.033,South,Lift,12,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 447
+448,Meridian East,Moonrise Lounge,,129.78,0.0,102.301,South,Lift,12,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 448
+449,Meridian East,Canal Diner,,146.972,0.0,101.855,South,Lift,15,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 449
+450,Meridian East,Mode Atelier,,164.043,0.0,101.358,South,Lift,14,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 450
+451,Meridian East,Moonrise Lounge,,63.805,0.0,106.629,North,Lift,11,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 451
+452,Meridian East,Moonrise Lounge,,80.275,0.0,107.363,North,Lift,8,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 452
+453,Meridian East,Canal Diner,,96.365,0.0,107.14,North,Lift,12,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 453
+454,Meridian East,Mode Atelier,,113.244,0.0,106.896,North,Lift,12,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 454
+455,Meridian East,Canal Diner,,130.725,0.0,107.514,North,Lift,17,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 455
+456,Meridian East,Skyline Apartment,,146.778,0.0,107.995,North,Lift,13,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 456
+457,Meridian East,Canal Diner,,164.106,0.0,106.58,North,Lift,19,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 457
+458,Meridian East,Meridian Gallery,,63.345,0.0,136.772,South,Lift,11,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 458
+459,Meridian East,Canal Diner,,79.252,0.0,137.079,South,Lift,13,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 459
+460,Meridian East,Canal Diner,,96.599,0.0,137.351,South,Lift,12,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 460
+461,Meridian East,Skyline Apartment,,112.741,0.0,136.743,South,Lift,9,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 461
+462,Meridian East,Skyline Apartment,,130.347,0.0,136.92,South,Lift,14,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 462
+463,Meridian East,Skyline Apartment,,147.176,0.0,137.5,South,Lift,10,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 463
+464,Meridian East,Moonrise Lounge,,163.654,0.0,136.308,South,Lift,13,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 464
+465,Meridian East,Moonrise Lounge,,63.797,0.0,142.51,North,Lift,6,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 465
+466,Meridian East,Canal Diner,,80.049,0.0,141.491,North,Lift,8,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 466
+467,Meridian East,Skyline Apartment,,97.199,0.0,142.554,North,Lift,15,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 467
+468,Meridian East,Meridian Gallery,,113.3,0.0,141.958,North,Lift,12,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 468
+469,Meridian East,Canal Diner,,129.972,0.0,142.807,North,Lift,11,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 469
+470,Meridian East,Skyline Apartment,,147.023,0.0,141.502,North,Lift,15,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 470
+471,Meridian East,Courier Office,,163.204,0.0,142.592,North,Lift,13,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 471
+472,Meridian East,Meridian Gallery,,63.031,0.0,172.757,South,Lift,7,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 472
+473,Meridian East,Skyline Apartment,,80.597,0.0,172.5,South,Lift,9,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 473
+474,Meridian East,Moonrise Lounge,,97.152,0.0,172.564,South,Lift,9,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 474
+475,Meridian East,Mode Atelier,,113.961,0.0,172.132,South,Lift,16,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 475
+476,Meridian East,Meridian Gallery,,130.812,0.0,172.494,South,Lift,13,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 476
+477,Meridian East,Meridian Gallery,,146.941,0.0,172.044,South,Lift,11,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 477
+478,Meridian East,Moonrise Lounge,,163.916,0.0,172.11,South,Lift,13,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 478
+479,Meridian East,Moonrise Lounge,,63.202,0.0,178.179,North,Lift,9,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 479
+480,Meridian East,Skyline Apartment,,79.209,0.0,176.876,North,Lift,10,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 480
+481,Meridian East,Meridian Gallery,,95.915,0.0,177.363,North,Lift,14,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 481
+482,Meridian East,Mode Atelier,,113.414,0.0,176.622,North,Lift,13,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 482
+483,Meridian East,Mode Atelier,,130.391,0.0,176.772,North,Lift,16,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 483
+484,Meridian East,Skyline Apartment,,146.282,0.0,177.648,North,Lift,17,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 484
+485,Meridian East,Skyline Apartment,,163.943,0.0,176.869,North,Lift,13,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 485
+486,Meridian South,Canal Diner,,-46.02,0.0,107.943,North,Lift,8,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 486
+487,Meridian South,Meridian Gallery,,-31.68,0.0,108.053,North,Lift,12,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 487
+488,Meridian South,Moonrise Lounge,,-17.34,0.0,107.768,North,Lift,4,Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 488
+489,Meridian South,Skyline Apartment,,16.34,0.0,107.416,North,Lift,8,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 489
+490,Meridian South,Mode Atelier,,30.68,0.0,108.073,North,Lift,5,Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 490
+491,Meridian South,Canal Diner,,45.02,0.0,107.081,North,Lift,12,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 491
+492,Meridian South,Moonrise Lounge,,-46.38,0.0,136.581,South,Lift,7,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 492
+493,Meridian South,Mode Atelier,,-30.92,0.0,136.93,South,Lift,10,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 493
+494,Meridian South,Skyline Apartment,,-15.46,0.0,136.601,South,Lift,10,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 494
+495,Meridian South,Mode Atelier,,0.0,0.0,137.461,South,Lift,9,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 495
+496,Meridian South,Mode Atelier,,15.46,0.0,137.541,South,Lift,10,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 496
+497,Meridian South,Canal Diner,,30.92,0.0,137.334,South,Lift,14,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 497
+498,Meridian South,Skyline Apartment,,46.38,0.0,136.82,South,Lift,9,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 498
+499,Meridian South,Canal Diner,,-46.38,0.0,142.793,North,Lift,9,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 499
+500,Meridian South,Courier Office,,-30.92,0.0,142.867,North,Lift,15,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 500
+501,Meridian South,Skyline Apartment,,-15.46,0.0,142.263,North,Lift,11,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 501
+502,Meridian South,Mode Atelier,,0.0,0.0,142.49,North,Lift,7,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 502
+503,Meridian South,Canal Diner,,15.46,0.0,142.148,North,Lift,16,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 503
+504,Meridian South,Moonrise Lounge,,30.92,0.0,142.585,North,Lift,10,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 504
+505,Meridian South,Skyline Apartment,,46.38,0.0,142.351,North,Lift,8,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 505
+506,Meridian South,Skyline Apartment,,-46.38,0.0,172.222,South,Lift,13,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 506
+507,Meridian South,Moonrise Lounge,,-30.92,0.0,171.419,South,Lift,15,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 507
+508,Meridian South,Meridian Gallery,,-15.46,0.0,171.82,South,Lift,14,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 508
+509,Meridian South,Courier Office,,0.0,0.0,172.547,South,Lift,12,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge,,--arrival 509
+510,Meridian South,Mode Atelier,,15.46,0.0,172.241,South,Lift,16,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 510
+511,Meridian South,Mode Atelier,,30.92,0.0,172.133,South,Lift,18,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 511
+512,Meridian South,Canal Diner,,46.38,0.0,171.581,South,Lift,10,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 512
+513,Meridian South,Meridian Gallery,,-46.38,0.0,177.901,North,Lift,17,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 513
+514,Meridian South,Moonrise Lounge,,-30.92,0.0,177.313,North,Lift,13,Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office,,--arrival 514
+515,Meridian South,Skyline Apartment,,-15.46,0.0,177.987,North,Lift,15,Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 515
+516,Meridian South,Meridian Gallery,,0.0,0.0,177.142,North,Lift,14,Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade,,--arrival 516
+517,Meridian South,Canal Diner,,15.46,0.0,177.468,North,Lift,12,Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden,,--arrival 517
+518,Meridian South,Moonrise Lounge,,30.92,0.0,177.776,North,Lift,14,Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite,,--arrival 518
+519,Meridian South,Moonrise Lounge,,46.38,0.0,178.041,North,Lift,13,Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall / Glass Garden / Sky Suite / Sky Lounge / Pixel Arcade / Courier Office / Recital Hall,,--arrival 519
