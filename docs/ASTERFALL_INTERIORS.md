@@ -1,4 +1,4 @@
-# Inside Asterfall
+# Inside Shiomi
 
 [Play Interiors](../Play%20Interiors.cmd) · [Building directory](Building-directory.csv) · [Continuous walk](#from-bridge-to-throne) · [Editing and recording](#editing-and-recording)
 
@@ -8,7 +8,7 @@
 
 Open **Play Interiors.cmd** from the project or the extracted Windows package. Type **001**, press **Enter**, then walk forward. The doors at Dawn Bakery slide apart. Walk up to the pastry counter and press **E** to talk to Marin. Turn around and step back out into Aster Market.
 
-The game loads Asterfall once at startup. Entering a building keeps your position, camera, time of day and surroundings in the same scene. Street doors open automatically and there are no loading screens between floors. The street sounds fade behind you. Listen for the bell at the bakery and the change from wooden footsteps in the houses to the longer echo in the royal halls.
+The game loads Shiomi once at startup. Entering a building keeps your position, camera, time of day and surroundings in the same scene. Street doors open automatically and there are no loading screens between floors. The street sounds fade behind you. Listen for the bell at the bakery and the change from wooden footsteps in the houses to the longer echo in the royal halls.
 
 | Address | Destination | What to try |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ The game loads Asterfall once at startup. Entering a building keeps your positio
 | 077 | Meridian Observatory | Take the lift to the glass deck and look out across both banks. |
 | 223 | Skyline Apartment | Cycle through twelve stops, including the arcade and conservatory. |
 
-![Asterfall building map and address selector](media/directory.png)
+![Shiomi building map and address selector](media/directory.png)
 
 ### Controls
 
@@ -38,10 +38,10 @@ The [CSV](Building-directory.csv) lists every address with district, host, entra
 
 ```powershell
 & '.\Play Interiors.cmd'
-& '.\Play Asterfall.cmd' --arrival 035
-& '.\Play Asterfall.cmd' --arrival bakery --mood golden
-& '.\Play Asterfall.cmd' --arrival apartment --rt-backend compute
-& '.\Play Asterfall.cmd' --view lookout
+& '.\Play Shiomi.cmd' --arrival 035
+& '.\Play Shiomi.cmd' --arrival bakery --mood golden
+& '.\Play Shiomi.cmd' --arrival apartment --rt-backend compute
+& '.\Play Shiomi.cmd' --view lookout
 ```
 
 ## From bridge to throne
@@ -75,10 +75,10 @@ To visit a camera, put its name after `--view` with spaces replaced by underscor
 
 Run these commands from the repository root. The city generator uses the included character rigs and animations.
 
-Use Python, NumPy and Pillow to generate Asterfall. The geometry checker also uses SciPy. The tested versions were Python 3.13, NumPy 2.4.4, Pillow 12.1.1 and SciPy 1.17.1. The native build uses MSVC and the Windows SDK with DXC. Adjust `VCVARS` in `build.cmd` if your Visual Studio installation path differs.
+Use Python, NumPy and Pillow to generate Shiomi. The geometry checker also uses SciPy. The tested versions were Python 3.13, NumPy 2.4.4, Pillow 12.1.1 and SciPy 1.17.1. The native build uses MSVC and the Windows SDK with DXC. Adjust `VCVARS` in `build.cmd` if your Visual Studio installation path differs.
 
 ```powershell
-& '.\Rebuild Asterfall.cmd'
+& '.\Rebuild Shiomi.cmd'
 .\build.cmd
 python -B tools/check_buildings.py --step .08 --catalog build/doors/Building-directory.csv
 .\build.cmd test
@@ -105,16 +105,16 @@ See [frame pacing and startup](FRAME_PACING.md) for visible VSync and uncapped m
 
 ## Editing and recording
 
-Run [Export Asterfall.cmd](../Export%20Asterfall.cmd) and open the generated Blender project or GLB in `build/city`. In Blender, open **Interiors**, then the district. Search the Outliner for an address such as **035** or **049**. Each lift stop has a numbered object. Duplicates share mesh data, so make a mesh single-user before changing just one address. The game regenerates its assets from the Python sources. Save manual edits under a different filename before running the exporter.
+Run [Export Shiomi.cmd](../Export%20Shiomi.cmd) and open the generated Blender project or GLB in `build/city`. In Blender, open **Interiors**, then the district. Search the Outliner for an address such as **035** or **049**. Each lift stop has a numbered object. Duplicates share mesh data, so make a mesh single-user before changing just one address. The game regenerates its assets from the Python sources. Save manual edits under a different filename before running the exporter.
 
 The exchange models include the buildings, room furnishings, doors in their rest position, cameras and moving transit. Runtime interactions, characters, collision and real-time shading stay in the Windows build. The Blender project includes a packed sky and lights. The export check reopens the saved project to validate the geometry, addresses, stops, cameras, packed images and train movement.
 
 ```powershell
-& '.\Export Asterfall.cmd'
+& '.\Export Shiomi.cmd'
 .\build.cmd tour
 python -B tools/asterfall_tour.py --bridge
 python -B tools/asterfall_tour.py --interiors
 python -B tools/asterfall_tour.py --gameplay
 ```
 
-The eight-shot film downsamples 4K engine frames to 1080p at 30 fps. The four gameplay chapters run at a fixed 60 Hz with the game HUD. Each is a continuous take using scripted controls, with a cut between destinations. The gameplay recordings default to **Game audio**. In a player with audio track selection choose **Original score** to hear the music. The eight-shot film uses the score. Recording requires FFmpeg with libx264.
+The eight-shot film downsamples 4K engine frames to 1080p at 30 fps. The four gameplay chapters run at a fixed 60 Hz with the game HUD. Each is a continuous take using scripted controls, with a cut between destinations. All recordings capture the same dynamic music, ambient sounds and dialogue as the game. Recording requires FFmpeg with libx264.

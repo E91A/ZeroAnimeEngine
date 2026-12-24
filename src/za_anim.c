@@ -677,6 +677,7 @@ void za_anim_update_scene(za_scene *scene, f32 dt, u32 talking_char_idx) {
         ch->smile = za_damp(ch->smile, za_clampf(smile_t, 0.0f, 1.0f), 8.0f, dt);
         f32 mouth_t = talking ? ZA_MAX(mouth_wave, has_face ? face.mouth_open : 0.0f)
                               : (has_face ? face.mouth_open : 0.0f);
+        if (talking && scene->voiced) mouth_t=scene->speech_level;
         ch->mouth_open = za_damp(ch->mouth_open, za_clampf(mouth_t, 0.0f, 1.0f), 18.0f, dt);
         f32 blush_t = talking ? ZA_MAX(st->talk_blush, has_face ? face.blush : 0.0f)
                               : (has_face ? face.blush : st->rest_blush);

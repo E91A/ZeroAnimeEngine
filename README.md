@@ -2,7 +2,7 @@
 
 A C11 game engine for Windows with Direct3D 12, native DXR 1.1 ray tracing and a compute fallback. The repository includes two playable scenes, the HLSL shaders and the tools that build the world.
 
-![Nine views of Asterfall, from the palace market to Glass Quay](docs/media/asterfall.png)
+![Nine views of Shiomi, from the palace market to Glass Quay](docs/media/asterfall.png)
 
 ## Build and play
 
@@ -14,23 +14,25 @@ From PowerShell, run
 git clone https://github.com/E91A/ZeroAnimeEngine.git
 cd ZeroAnimeEngine
 .\build.cmd
-& '.\Play Asterfall.cmd'
+& '.\Play Shiomi.cmd'
 ```
 
 If the build cannot find `vcvars64.bat`, set `VCVARS` in `build.cmd` to its installed location. To open the original Nagisa Town scene, run `& '.\Play ZeroAnime.cmd'`.
 
-## Explore Asterfall
+## Explore Shiomi
+
+[Sound and music](docs/SOUND.md) — Eight original instrumental cues change with the time and place. Press **E** near a resident to hear their lines. Skip ahead with **E** or leave with **Esc**.
 
 Walk from Starwater Bridge to the palace or cross the canal to Glass Quay. Press `M` for the city directory. To start at a doorway, open [Play Interiors.cmd](Play%20Interiors.cmd), type `001` for the bakery, `008` for a house or `035` for the palace and press `Enter`. Walk forward to enter.
 
 [City guide](docs/ASTERFALL.md) · [Interior guide](docs/ASTERFALL_INTERIORS.md) · [All 519 addresses](docs/Building-directory.csv) · [Performance measurements](docs/FRAME_PACING.md)
 
-![Asterfall interiors including the bakery, a house, the palace and the observatory](docs/media/interiors.png)
+![Shiomi interiors including the bakery, a house, the palace and the observatory](docs/media/interiors.png)
 
 ## Development
 
-- [Rebuild Asterfall.cmd](Rebuild%20Asterfall.cmd) regenerates the city from the included assets with Python, NumPy and Pillow. The [builder guide](builder/README.md) covers Blender 5.2 and the external character models used only for a full asset rebuild.
-- [Export Asterfall.cmd](Export%20Asterfall.cmd) exports the environment to glTF and optionally Blender.
+- [Rebuild Shiomi.cmd](Rebuild%20Shiomi.cmd) regenerates the city from the included assets with Python, NumPy and Pillow. The [builder guide](builder/README.md) covers Blender 5.2 and the external character models used only for a full asset rebuild.
+- [Export Shiomi.cmd](Export%20Shiomi.cmd) exports the environment to glTF and optionally Blender.
 - `.\build.cmd test` compiles and runs the native tests. To create a portable Windows ZIP, run `python -B builder/package_asterfall.py` after a release build.
 - The [engine headers](include), [C implementation](src), [shaders](shaders) and [test suite](tests) are organized by subsystem. Build outputs, driver caches and historical benchmark recordings stay local.
 
@@ -53,7 +55,7 @@ python tools\benchmark_rt.py --moving --resolution 720p --pairs 3 --frames 600
 
 The Windows SDK’s `dxc.exe` builds the two `build/dxr/*.v2.dxil` kernels. Keep them with the executable and matching HLSL. The [Windows packager](builder/package_asterfall.py) also includes precompiled Shader Model 5 stages. The default `build.cmd` prepares those stages after linking. Run `.\build\ZeroAnimeEngine.exe --bake-shaders` to refresh them independently. Missing stages compile on demand. Driver-specific pipeline libraries are created locally under `build/shader-cache`.
 
-See [Asterfall gameplay measurements](docs/FRAME_PACING.md) for the latest RTX 3050 comparisons and [performance and testing](docs/PERFORMANCE.md) for benchmark options, counters and earlier measurements.
+See [Shiomi gameplay measurements](docs/FRAME_PACING.md) for the latest RTX 3050 comparisons and [performance and testing](docs/PERFORMANCE.md) for benchmark options, counters and earlier measurements.
 
 ## CLI Flags
 
@@ -71,8 +73,8 @@ See [Asterfall gameplay measurements](docs/FRAME_PACING.md) for the latest RTX 3
 - `--width <px>` / `--height <px>` — backbuffer dimensions (default `1280x720`)
 - `--mcp-port <port>` — enable loopback-only `127.0.0.1` playtest bridge
 - `--scene <path>` — override scene file (`assets/scenes/nagisa_town.zascene`)
-- `--arrival <name|number>` — start at a marker such as `bridge`, `market`, `quay`, `bakery` or `palace`, or at any Asterfall address from `001` to `519`.
-- `--directory` — open the Asterfall building map on startup
+- `--arrival <name|number>` — start at a marker such as `bridge`, `market`, `quay`, `bakery` or `palace`, or at any Shiomi address from `001` to `519`.
+- `--directory` — open the Shiomi building map on startup
 - `--interior-route` — benchmark a walk in and out with `--arrival bakery` and `--frames 600`
 - `--visit-route` — replay the 68-second continuous walk with `--arrival bridge`, or a 16-second visit with `--arrival bakery`, `house`, `palace` or `observatory`. Omit `--frames` to play the full sequence.
 - `--view <name>` — open a named scene camera in Photo Mode using its authored lighting
@@ -81,6 +83,7 @@ See [Asterfall gameplay measurements](docs/FRAME_PACING.md) for the latest RTX 3
 - `--play` — skip title menu straight into exploration
 - `--shot <path>` + `--frames <n>` — capture a PNG on frame `n` and exit
 - `--no-sound` — disable audio output
+- `--music 60 --ambience 80 --voices 100 --effects 75` — set individual volumes from 0 to 100. All default to 100.
 
 ## Controls
 

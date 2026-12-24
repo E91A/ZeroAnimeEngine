@@ -200,7 +200,7 @@ def draw(d, name, rng):
             d.rectangle((x, y, x+9, y+13), fill=rgba(rng.choice(("#b57f59", "#975a4a", "#b06a39"))))
         d.line((0, 154, 111, 132, 196, 159, 255, 133), rgba("#6aa1a9"), 23)
         rosette(d, 185, 71, 48)
-        label(d, (102, 232), "ASTERFALL", 24, 153, EDGE)
+        label(d, (102, 232), "SHIOMI", 24, 153, EDGE)
     elif name == "stacks":
         for j in range(5):
             x = 0

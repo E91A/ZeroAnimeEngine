@@ -1,4 +1,4 @@
-"""Paint the tile set for Asterfall. All motifs are drawn in texture space.
+"""Paint the tile set for Shiomi. All motifs are drawn in texture space.
 
 A tile's RGB supplies the pigment. On facades and signs the fourth channel is
 a light mask, independent of coverage. The geometry is opaque even at night.

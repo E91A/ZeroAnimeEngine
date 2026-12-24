@@ -1,6 +1,6 @@
 # Performance and testing
 
-See [Asterfall gameplay on the RTX 3050](FRAME_PACING.md) for the latest results, frame comparisons and measurements. Earlier tests cover the [interiors release](INTERIOR_PERFORMANCE.md), [presented gameplay](LATENCY.md), [compute and the presentation thread](THROUGHPUT.md), [DXR foliage and presentation](PRESENTATION.md), the [moving camera](MOTION.md), [pipeline profile](DX12_PROFILE.md), [D3D12 migration](D3D12_MIGRATION.md) and [hybrid DXR](HYBRID_BASELINE.md).
+See [Shiomi gameplay on the RTX 3050](FRAME_PACING.md) for the latest results, frame comparisons and measurements. Earlier tests cover the [interiors release](INTERIOR_PERFORMANCE.md), [presented gameplay](LATENCY.md), [compute and the presentation thread](THROUGHPUT.md), [DXR foliage and presentation](PRESENTATION.md), the [moving camera](MOTION.md), [pipeline profile](DX12_PROFILE.md), [D3D12 migration](D3D12_MIGRATION.md) and [hybrid DXR](HYBRID_BASELINE.md).
 
 ## Choose a ray tracer
 
@@ -88,7 +88,7 @@ With no `--baseline`, the script compares compute and DXR on the current release
 
 The Windows SDK's DXC compiler builds the two Shader Model 6.5 entries in `shaders/rt_trace.hlsl`. Ship `dxr/*.v2.dxil` next to the executable along with the HLSL sources. The version suffix identifies the compact DXR hit layout. Rebuild both DXIL files with this version to use the current frame constants and the four packed height bounds in each `uint2` sun cell at `t11`. Run `build.cmd shaders` after editing shared HLSL or the DXR code, then press `F5` to reload. A failed reload keeps the last working shader set. Missing DXIL at startup selects the compute path.
 
-Run `python -B tools/check_shader_cache.py --backend dxr` after building Asterfall to exercise cache recovery and the missing-DXIL fallback. Use `--backend compute` on systems without native ray tracing.
+Run `python -B tools/check_shader_cache.py --backend dxr` after building Shiomi to exercise cache recovery and the missing-DXIL fallback. Use `--backend compute` on systems without native ray tracing.
 
 ## Image and renderer checks
 

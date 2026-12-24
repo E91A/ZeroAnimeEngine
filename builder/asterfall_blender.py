@@ -36,7 +36,7 @@ def panorama():
     rgba = np.ones((h*2, w, 4), dtype=np.float32)
     rgba[h:, :, :3] = sky
     rgba[:h, :, :3] = blend([.25, .26, .321], [.72, .836, 1.0], y**9)
-    image = bpy.data.images.new("Asterfall Sky", w, h*2, alpha=False, float_buffer=False)
+    image = bpy.data.images.new("Shiomi Sky", w, h*2, alpha=False, float_buffer=False)
     image.colorspace_settings.name = "Non-Color"
     image.pixels.foreach_set(np.clip(rgba, 0, 1).ravel())
     image.update()
@@ -129,7 +129,7 @@ def arrange(scene):
     scene.unit_settings.system = "METRIC"
     scene.view_settings.view_transform = "Khronos PBR Neutral"
     scene.view_settings.exposure = .07
-    scene.name = "Asterfall"
+    scene.name = "Shiomi"
     for screen in bpy.data.screens:
         for area in screen.areas:
             if area.type != "VIEW_3D":
@@ -150,7 +150,7 @@ def arrange(scene):
                 space.shading.color_type = "VERTEX"
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active = scene.camera
-    scene.render.filepath = "//renders/Asterfall_"
+    scene.render.filepath = "//renders/Shiomi_"
 
 
 def check(scene, expected):
@@ -173,7 +173,7 @@ def check(scene, expected):
     if abs(scene.objects["Express"].location.x-start-55)>0.1:
         raise RuntimeError("Missing or incorrect train animation")
     scene.frame_set(1)
-    print(f"[Asterfall] {len(meshes)} objects, {triangles} triangles, {len(cameras)} cameras, "
+    print(f"[Shiomi] {len(meshes)} objects, {triangles} triangles, {len(cameras)} cameras, "
           f"{len(addresses)} addresses, {len(landings)} stops, {len(bpy.data.images)} images, animation verified", flush=True)
 
 
@@ -182,8 +182,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Reopen the saved project")
     parser.add_argument("--render", nargs="*", default=[])
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
-    root = OUT/"Asterfall.glb"
-    filename = OUT/"Asterfall.blend"
+    root = OUT/"Shiomi.glb"
+    filename = OUT/"Shiomi.blend"
     with open(root, "rb") as f:
         import json
         magic, version, _, size, _ = struct.unpack("<4sIII4s", f.read(20))

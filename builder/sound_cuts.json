@@ -1,0 +1,548 @@
+{
+  "steps0": [
+    0.28,
+    1.28,
+    4.23,
+    6.17
+  ],
+  "steps1": [
+    0.82,
+    1.95,
+    2.96,
+    5.015
+  ],
+  "steps2": [
+    1.305,
+    2.465,
+    3.565,
+    5.795
+  ],
+  "steps3": [
+    0.14,
+    1.185,
+    4.335,
+    6.365
+  ],
+  "npc1": {
+    "name": "Haru",
+    "script": "See the star on that clock?|When it touches the spire, the airship leaves for the northern peaks.",
+    "gap": 2.35,
+    "range": [
+      1,
+      9.4
+    ]
+  },
+  "npc2": {
+    "name": "Nao",
+    "script": "Walk through the ring. You can feel the rails hum from here.|Last train to Meridian leaves at dusk.",
+    "take": "fix2",
+    "range": [
+      0,
+      7.7
+    ],
+    "gap": 4.45
+  },
+  "npc3": {
+    "name": "Hana",
+    "script": "They say the river used to run through this courtyard.|Look for the old tide marks under the arch.",
+    "gap": 3.3,
+    "range": [
+      1.55,
+      9.7
+    ]
+  },
+  "npc4": {
+    "name": "Iris",
+    "script": "The florist opens at first light. Her name is on the sign.|Mine too, as it happens.",
+    "take": "fix4",
+    "range": [
+      0,
+      7
+    ],
+    "gap": 4.45
+  },
+  "npc5": {
+    "name": "Rowan",
+    "script": "The morning bread is best while the bells are ringing.",
+    "take": "fix5",
+    "range": [
+      0,
+      4
+    ]
+  },
+  "npc6": {
+    "name": "Leon",
+    "script": "These stones remember every parade since the old crown fell."
+  },
+  "npc7": {
+    "name": "Ari",
+    "script": "I take my tea down to the canal. You can see the courier airship from here.",
+    "range": [
+      0.9,
+      7.2
+    ]
+  },
+  "npc8": {
+    "name": "Mira",
+    "script": "Look at the fruit stands across the lane. The gold pears grow on the hill."
+  },
+  "npc9": {
+    "name": "Jun",
+    "script": "Count the stars around the gate. There is one for each month of the year.",
+    "range": [
+      0.13,
+      6.8
+    ],
+    "splice": [
+      1.92,
+      3.8
+    ]
+  },
+  "npc10": {
+    "name": "Sora",
+    "script": "The express runs right over our heads. I can feel it through my shoes.",
+    "take": "fix10",
+    "range": [
+      0,
+      5.3
+    ]
+  },
+  "npc11": {
+    "name": "Nico",
+    "script": "Turn beside the record shop to get to the west bridge.",
+    "range": [
+      2,
+      5.3
+    ]
+  },
+  "npc12": {
+    "name": "Elin",
+    "script": "The station clock and the palace clock always strike together.",
+    "range": [
+      0.78,
+      5.3
+    ]
+  },
+  "npc13": {
+    "name": "May",
+    "script": "This is the quiet crossing. You can see both sides of the city from here.",
+    "range": [
+      0.2,
+      6.8
+    ]
+  },
+  "npc14": {
+    "name": "Marin",
+    "script": "The star buns just came out.|The ones with the crooked points have apple butter inside.",
+    "gap": 2.45,
+    "range": [
+      0,
+      6.9
+    ],
+    "take": "fix14"
+  },
+  "npc15": {
+    "name": "Ren",
+    "script": "Jasmine for here, or roasted barley for the road?|The kettle whistles in the key of the market bell.",
+    "gap": 3.75,
+    "range": [
+      0.7,
+      9.7
+    ]
+  },
+  "npc16": {
+    "name": "Ciel",
+    "script": "The oldest map in here has no canal.|The new one folds out to twice the size of this table.",
+    "take": "fix16",
+    "range": [
+      0,
+      8
+    ],
+    "gap": 3.15
+  },
+  "npc17": {
+    "name": "Bryn",
+    "script": "Try the red bindings. A courier wrote them on his rounds above the city."
+  },
+  "npc18": {
+    "name": "Orla",
+    "script": "That bolt of dark blue came down from the palace.|Even the last scrap will make a fine ribbon.",
+    "gap": 4.35,
+    "range": [
+      0.5,
+      9.7
+    ]
+  },
+  "npc19": {
+    "name": "Nell",
+    "script": "The quiet room is up those stairs.|Fresh sheets, a candle and a view of the old roofs.",
+    "gap": 2.79,
+    "range": [
+      0.96,
+      9.4
+    ]
+  },
+  "npc20": {
+    "name": "Iris",
+    "script": "These are dawn lilies. See the gold on the tips?|They open just before the bakery does.",
+    "take": "fix20",
+    "range": [
+      0,
+      7.1
+    ],
+    "gap": 3.85
+  },
+  "npc21": {
+    "name": "Asha",
+    "script": "Nobody orders hot tea after a climb up the Astral Steps. I keep a chilled pot ready.",
+    "take": "fix21",
+    "range": [
+      0,
+      6.3
+    ]
+  },
+  "npc22": {
+    "name": "Emil",
+    "script": "We keep the measuring tape away from the cat now. Ask me how I learned that.",
+    "take": "fix22",
+    "range": [
+      0,
+      6
+    ]
+  },
+  "npc23": {
+    "name": "Toma",
+    "script": "Leave your boots by the hearth. The guest room is up the stairs to your right.",
+    "range": [
+      1.8,
+      7.2
+    ]
+  },
+  "npc24": {
+    "name": "Milo",
+    "script": "I save the last blue flowers for the station. They brighten up the ticket windows.",
+    "range": [
+      0.5,
+      6.8
+    ]
+  },
+  "npc25": {
+    "name": "Estelle",
+    "script": "My favorite time is just after rain. Every petal catches a different color.",
+    "range": [
+      1,
+      6
+    ]
+  },
+  "npc26": {
+    "name": "Cal",
+    "script": "Can you smell the oranges? We grate the peel right into the dough.",
+    "take": "fix26",
+    "range": [
+      0,
+      5
+    ]
+  },
+  "npc27": {
+    "name": "Faye",
+    "script": "The painted tins are a calendar.|We open a new blend on the first morning of each month.",
+    "take": "fix27",
+    "range": [
+      0,
+      7.3
+    ],
+    "gap": 2.45
+  },
+  "npc28": {
+    "name": "Ren",
+    "script": "Jasmine for here, or roasted barley for the road?|The kettle whistles in the key of the market bell.",
+    "gap": 4.45
+  },
+  "npc29": {
+    "name": "Yuna",
+    "script": "I stitched a little pocket into every cloak. Just big enough for a train ticket."
+  },
+  "npc30": {
+    "name": "Kael",
+    "script": "The blue shields are for the gate watch. The gold ones only come out for the parade.",
+    "range": [
+      2,
+      7.6
+    ]
+  },
+  "npc31": {
+    "name": "Rhea",
+    "script": "This city once had a fourth bridge. I keep its charter in the west stack.",
+    "take": "fix31",
+    "range": [
+      0,
+      5.6
+    ]
+  },
+  "npc32": {
+    "name": "Regent Lio",
+    "script": "The crown commissioned this carpet for the first airship crew.|The stars trace their flight home.",
+    "gap": 4.45,
+    "range": [
+      0.8,
+      9
+    ]
+  },
+  "npc33": {
+    "name": "Clara",
+    "script": "The brass circles track the months.|Their pattern is woven into the runner at your feet.",
+    "take": "fix33",
+    "range": [
+      0,
+      6.9
+    ],
+    "gap": 2.65
+  },
+  "npc34": {
+    "name": "Mara",
+    "script": "The sun reaches the blue crystal just before the noon bell.",
+    "range": [
+      0.6,
+      5.3
+    ]
+  },
+  "npc35": {
+    "name": "Alma",
+    "script": "The plates come from a kiln in Linden Hills. Hold one up to the light and it glows.",
+    "take": "fix35",
+    "range": [
+      0,
+      6.6
+    ]
+  },
+  "npc36": {
+    "name": "Lin",
+    "script": "Our guests brought a chart of the stars above their capital.|The same stars, in a different order.",
+    "take": "alt36",
+    "range": [
+      0,
+      7.4
+    ],
+    "gap": 4.25
+  },
+  "npc37": {
+    "name": "Sena",
+    "script": "Our upstairs tables look right out on Glass Quay.|Take the lift beside the door.",
+    "take": "fix37",
+    "range": [
+      6.4,
+      12.8
+    ],
+    "gap": 3.55,
+    "splice": [
+      2.84,
+      3.012
+    ]
+  },
+  "npc38": {
+    "name": "Rin",
+    "script": "The express stops under the big clock.|You can see the platform from the station lounge.",
+    "gap": -0.25,
+    "range": [
+      4,
+      8.6
+    ]
+  },
+  "npc39": {
+    "name": "Noel",
+    "script": "The clinic is upstairs. The lift display tells you which floor."
+  },
+  "npc40": {
+    "name": "Kira",
+    "script": "That record was cut upstairs in Studio B.|Listen closely and you can hear the train at the end.",
+    "take": "alt40",
+    "range": [
+      0,
+      7.7
+    ],
+    "gap": 3.15
+  },
+  "npc41": {
+    "name": "Maia",
+    "script": "The morning deliveries arrive by train. That is why the shelves fill up all at once.",
+    "range": [
+      1.5,
+      7.2
+    ]
+  },
+  "npc42": {
+    "name": "Eli",
+    "script": "I found a first pressing of the canal waltz in the back bin this morning.",
+    "take": "fix42",
+    "range": [
+      0,
+      5.6
+    ]
+  },
+  "npc43": {
+    "name": "Jae",
+    "script": "The yellow boxes came in today. The artist hid a tiny airship on every wrapper."
+  },
+  "npc44": {
+    "name": "Ruby",
+    "script": "We turn the lights down when the last train leaves. Then the ceiling looks like the night sky.",
+    "range": [
+      0.8,
+      7.9
+    ]
+  },
+  "npc45": {
+    "name": "Nina",
+    "script": "Dawn is the busiest time. The bakers come down for their groceries before opening.",
+    "range": [
+      0.3,
+      6.6
+    ]
+  },
+  "npc46": {
+    "name": "Tess",
+    "script": "The drummer from Nova plays here on her nights off.",
+    "take": "fix46",
+    "range": [
+      0,
+      4
+    ]
+  },
+  "npc47": {
+    "name": "Lucia",
+    "script": "Welcome to the Orbit.|Take the lift for the guest floors. R and F choose your stop.",
+    "gap": 2.7
+  },
+  "npc48": {
+    "name": "Asa",
+    "script": "That crystal keeps time for every departure board on the quay.",
+    "range": [
+      1,
+      5.3
+    ]
+  },
+  "npc49": {
+    "name": "Viola",
+    "script": "We lend the studio to the string players on market days.",
+    "take": "fix49",
+    "range": [
+      0,
+      4.3
+    ]
+  },
+  "npc50": {
+    "name": "Hale",
+    "script": "We keep extra umbrellas by the till. The rain always starts just as my shift ends.",
+    "take": "fix50",
+    "range": [
+      0,
+      6
+    ]
+  },
+  "npc51": {
+    "name": "Ace",
+    "script": "Tonight the opening song starts with a recording of the market clock.",
+    "range": [
+      1,
+      5.7
+    ]
+  },
+  "npc52": {
+    "name": "Theo",
+    "script": "The last guest left a book in the lounge. I am starting to think it belongs here.",
+    "range": [
+      1.9,
+      7.6
+    ]
+  },
+  "npc53": {
+    "name": "Ruby",
+    "script": "We turn the lights down when the last train leaves. Then the ceiling looks like the night sky.",
+    "take": "fix53",
+    "range": [
+      0,
+      6.6
+    ]
+  },
+  "npc54": {
+    "name": "Enya",
+    "script": "If the train wakes you up, the cafe upstairs is already open.",
+    "take": "fix54",
+    "range": [
+      0,
+      4.6
+    ]
+  },
+  "npc55": {
+    "name": "Luca",
+    "script": "I have counted seven different shades of blue in the gate tonight.",
+    "range": [
+      1.54,
+      5.7
+    ]
+  },
+  "npc56": {
+    "name": "Dara",
+    "script": "Try the cold brew with the dark cherry tart. We sell out before the last train."
+  },
+  "npc57": {
+    "name": "Dana",
+    "script": "My first job was cleaning the glass around that ring. Took me all morning.",
+    "range": [
+      1.65,
+      6.4
+    ]
+  },
+  "npc58": {
+    "name": "Finn",
+    "script": "A shot of espresso and a seat by the window. Best start to a late shift.",
+    "take": "fix58",
+    "range": [
+      0,
+      6
+    ]
+  },
+  "npc59": {
+    "name": "Ansel",
+    "script": "When the gate shines blue, the next train is almost here.",
+    "range": [
+      0.2,
+      5.3
+    ]
+  },
+  "npc60": {
+    "name": "Sol",
+    "script": "We take turns watching the door at night. The station staff do the same for us."
+  },
+  "npc61": {
+    "name": "Jin",
+    "script": "Beyond the concourse is the observatory.|You can ride its lift all the way to the telescopes.",
+    "gap": 3,
+    "range": [
+      0.7,
+      7.3
+    ]
+  },
+  "npc62": {
+    "name": "Pia",
+    "script": "Keep your ticket after the ride. The back is a little map of the canal.",
+    "range": [
+      2.2,
+      6.8
+    ]
+  },
+  "npc63": {
+    "name": "Rin",
+    "script": "The express stops under the big clock.|You can see the platform from the station lounge.",
+    "gap": 3.75
+  },
+  "npc64": {
+    "name": "Aster",
+    "script": "Step inside the lift and press E for the lookout.|On a clear day you can see the whole palace.",
+    "gap": 3.65,
+    "range": [
+      1.2,
+      10.1
+    ]
+  }
+}

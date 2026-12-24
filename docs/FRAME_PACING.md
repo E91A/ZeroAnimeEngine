@@ -1,4 +1,4 @@
-# Asterfall frame pacing, memory and startup
+# Shiomi frame pacing, memory and startup
 
 [Build and play](../README.md) · [Benchmark tool](../tools/benchmark_rt.py) · [Controls](ASTERFALL_INTERIORS.md)
 
@@ -80,7 +80,7 @@ After those comparisons, the last storage change extended zero-tile detection to
 
 ## What was measured
 
-I used the NVIDIA GeForce RTX 3050 Laptop GPU with 4 GiB of VRAM, driver 610.88 and a 144 Hz display. Both builds used the same Asterfall data, Full RT, resolution, normal third-person controls, collision, lighting, HUD and camera. The timed replays use scripted input with a fixed 1/60 s simulation step so both builds see the same game state at each tick. They are automated gameplay, with sound muted and no human timing variability.
+I used the NVIDIA GeForce RTX 3050 Laptop GPU with 4 GiB of VRAM, driver 610.88 and a 144 Hz display. Both builds used the same Shiomi data, Full RT, resolution, normal third-person controls, collision, lighting, HUD and camera. The timed replays use scripted input with a fixed 1/60 s simulation step so both builds see the same game state at each tick. They are automated gameplay, with sound muted and no human timing variability.
 
 The continuous route walks from the bridge into Dawn Bakery and out, enters Hearth House 019, climbs to the loft, comes down and leaves, then enters the palace. It takes 68 seconds of game time. With the fixed step it runs faster in real time at higher FPS. The benchmark excludes 30 warmup frames and times the next 4,050. Every measured full walk has the following checks.
 
@@ -148,4 +148,4 @@ python -B tools/benchmark_rt.py @route --display --output build/display.csv
 python -B tools/benchmark_rt.py @route --swap --output build/uncapped.csv
 ```
 
-The separate measurements archive (`build/pacing/Asterfall-Pacing-Measurements.zip`) is a local profiling artifact excluded from Git. It contains the original renderer and instrumentation, scripts for matched before/after runs, CSVs, all-frame diagnostic traces, cache tests and pixel digests. Extract it into the project directory alongside `src` and `build`. See `build/pacing/Read-Pacing.md`. To check the recorded results without opening a game window, run `python -X utf8 -B build/pacing/report.py` with NumPy installed.
+The separate measurements archive (`build/pacing/Shiomi-Pacing-Measurements.zip`) is a local profiling artifact excluded from Git. It contains the original renderer and instrumentation, scripts for matched before/after runs, CSVs, all-frame diagnostic traces, cache tests and pixel digests. Extract it into the project directory alongside `src` and `build`. See `build/pacing/Read-Pacing.md`. To check the recorded results without opening a game window, run `python -X utf8 -B build/pacing/report.py` with NumPy installed.

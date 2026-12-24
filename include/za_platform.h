@@ -62,6 +62,7 @@ typedef struct za_config {
     u16  mcp_port;
     bool headless;
     bool no_sound;
+    za_audio_levels levels;
     bool benchmark, route, interior_route, visit_route;
     bool profile, profile_swap, profile_display;
     bool rt_enabled;

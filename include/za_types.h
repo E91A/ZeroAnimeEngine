@@ -32,6 +32,10 @@ typedef double   f64;
 #define ZA_ALIGN(n) _Alignas(n)
 #endif
 
+typedef struct za_audio_levels {
+    f32 music, ambience, effects, speech;
+} za_audio_levels;
+
 typedef struct za_str {
     const char *ptr;
     u32 len;

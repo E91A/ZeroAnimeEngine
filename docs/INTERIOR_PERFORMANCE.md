@@ -1,4 +1,4 @@
-# Asterfall gameplay measurements
+# Shiomi gameplay measurements
 
 > These results describe the original interiors release. See [frame pacing, startup and VRAM](FRAME_PACING.md) for the current comparison against this build.
 
@@ -14,7 +14,7 @@ The city loads meshes, lighting and collision data once at startup. Walking into
 
 ## One continuous walk across the city
 
-The 68-second recording (`build/doors/Asterfall-Bridge.mp4`) starts on Starwater Bridge, visits Dawn Bakery, climbs to the sleeping loft at address 019, goes back onto the street and ends on the palace dais after a conversation with the regent. The native test measured 191.9 metres of player movement. Its longest movement in one simulation tick was 9.6 cm. No part of the walk changes the player's position by script.
+The 68-second recording (`build/doors/Shiomi-Bridge.mp4`) starts on Starwater Bridge, visits Dawn Bakery, climbs to the sleeping loft at address 019, goes back onto the street and ends on the palace dais after a conversation with the regent. The native test measured 191.9 metres of player movement. Its longest movement in one simulation tick was 9.6 cm. No part of the walk changes the player's position by script.
 
 The comparison (`build/doors/bridge_profile.py`) alternated the same route with and without a presentation swap chain and rotated the order of the four workloads. Each of the 32 launches took 4,080 steps, with 4,050 timed frames and 3,957 measured camera changes. Each replay matched the camera signature `30c5a79b`, entered three buildings and left two. Of the 4,080 steps, 1,891 had the player indoors and 1,594 had an enclosed camera view.
 
@@ -69,7 +69,7 @@ The peak upload allocation fell from 29.94 to 6.00 MiB. The median time from ini
 
 ## Visits using the gameplay controls
 
-The four video chapters (`build/doors/Asterfall-Gameplay.mp4`) and the benchmark use the [same input scripts](../include/za_visits.h). The bakery walk uses the directory, talks to Marin and returns to the street. The house walk enters address 008, climbs upstairs, descends and exits. The palace walk talks to the regent and climbs the dais. The observatory walk rides to the upper deck. These last two routes finish indoors.
+The four video chapters (`build/doors/Shiomi-Gameplay.mp4`) and the benchmark use the [same input scripts](../include/za_visits.h). The bakery walk uses the directory, talks to Marin and returns to the street. The house walk enters address 008, climbs upstairs, descends and exits. The palace walk talks to the regent and climbs the dais. The observatory walk rides to the upper deck. These last two routes finish indoors.
 
 Frame times are medians in milliseconds. Each visit has four runs per tracer and size. **Moving** counts measured frames with changed camera matrices out of 930. **Entry** and **Exit** give the slowest CPU frames on the crossing itself, across all 16 runs for that visit. **Slow** counts all CPU frames above 16.67 ms out of 14,880.
 
@@ -214,6 +214,6 @@ To recreate the full-screen control, run `python -B build/doors/prepare_fullscre
 
 The indoor comparison accepts `bakery`, `house`, `palace`, `apartment`, `records`, `station` and `hotel`. The 16-second visits accept `bakery`, `house`, `palace` and `observatory`. To repeat the 68-second walk once per tracer and size, use `--visit-route --arrival bridge --swap --pairs 1`. In all cases both resolutions are the default.
 
-The measurements archive (`build/doors/Asterfall-measurements.zip`) contains launch data, the summary script (`build/doors/summarize.py`), paired changes (`build/doors/comparisons.csv`), slow runs (`build/doors/runs_with_slow_frames.csv`), test logs and checksums. All 416 primary launches used the packaged game executable or the two named controls. Extract the measurements ZIP and run `python -B summarize.py`, `python -B recheck.py` and `python -B validate_report.py` in that folder to regenerate the summaries and check the tables. These commands do not run the game. For the per-frame diagnostics run `python -B diagnostics/inspect_frames.py --summary` and `python -B diagnostics/check_states.py`.
+The measurements archive (`build/doors/Shiomi-measurements.zip`) contains launch data, the summary script (`build/doors/summarize.py`), paired changes (`build/doors/comparisons.csv`), slow runs (`build/doors/runs_with_slow_frames.csv`), test logs and checksums. All 416 primary launches used the packaged game executable or the two named controls. Extract the measurements ZIP and run `python -B summarize.py`, `python -B recheck.py` and `python -B validate_report.py` in that folder to regenerate the summaries and check the tables. These commands do not run the game. For the per-frame diagnostics run `python -B diagnostics/inspect_frames.py --summary` and `python -B diagnostics/check_states.py`.
 
 Earlier development runs are separate in `earlier` and excluded from all tables. In particular, `earlier/before-guard` contains the first 384-launch series before the close-camera fix and the continuous walk were finalized. It includes a 169.43 ms outlier on the observatory visit and a 16.88 ms entry into the apartment building. The latter was the slowest crossing in that series.

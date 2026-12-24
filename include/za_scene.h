@@ -68,6 +68,10 @@ typedef struct za_neighbors {
     u32 count;
 } za_neighbors;
 
+ZA_INLINE f32 za_express_offset(f32 t) {
+    return fmodf(11.f*t+130.f,260.f)-130.f;
+}
+
 typedef struct za_lift {
     const za_scene_room *room;
     u32 start, target;
@@ -118,6 +122,8 @@ typedef struct za_scene {
     za_mood mood;
     bool    rt_enabled;
     f32     time_sec;
+    bool    voiced;
+    f32     speech_level;
     f32     water_level;
     za_vec3 sun_dir[ZA_MOOD_COUNT];
     za_bvh  bvh;

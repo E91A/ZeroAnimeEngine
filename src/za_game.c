@@ -830,6 +830,7 @@ static void update_controls(za_game *g, za_scene *scene, za_camera_state *cam,
             g->player_vel.z = za_damp(g->player_vel.z, target_vel.z, accel, dt);
 
             if (g->grounded && in->keys_pressed[ZA_KEY_SPACE]) {
+                za_audio_play_ui(audio, ZA_SFX_JUMP);
                 g->player_vy = 5.4f;
                 g->grounded = false;
             }
@@ -860,6 +861,7 @@ static void update_controls(za_game *g, za_scene *scene, za_camera_state *cam,
                     }
                 }
                 if (pl->pos.y <= ground_y) {
+                    if (g->player_vy < -2.f) za_audio_play_ui(audio, ZA_SFX_LAND);
                     pl->pos.y = ground_y;
                     g->player_vy = 0.0f;
                     g->grounded = true;
@@ -1024,6 +1026,9 @@ void za_game_update(za_game *g, za_scene *scene, za_camera_state *cam,
         out_snap->speaker = scene->chars[g->talking_npc_idx].name;
         out_snap->dialogue_line = g->dlg_lines[g->dlg_index];
     }
+    scene->voiced = za_audio_dialogue(audio, out_snap->talking_npc_idx,
+                                      out_snap->speaker, out_snap->dialogue_line);
+    scene->speech_level = za_audio_mouth(audio);
     out_snap->show_perf = g->show_perf;
     out_snap->free_cam = g->free_cam;
 }

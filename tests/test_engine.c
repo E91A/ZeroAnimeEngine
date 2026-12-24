@@ -1147,7 +1147,84 @@ static void test_room_audio(za_arena *arena, const za_scene *source) {
         outdoors += (u64)abs(a[i]);
         indoors += (u64)abs(b[i]);
     }
-    CHECK(indoors>0 && indoors*3<outdoors);
+    /* The interior has its own score and room tone now. Check the actual
+       street layer separately from the total power at the listener. */
+    CHECK(indoors>0 && outdoors>0 && memcmp(a,b,sizeof(a)));
+    f32 street_gain=za_audio_offline_gain(street,"street");
+    CHECK(street_gain>0 && za_audio_offline_gain(inside,"street")<street_gain*.1f);
+    CHECK(za_audio_offline_gain(inside,"teacups")>.1f);
+    CHECK(za_audio_offline_gain(inside,"shop")>.1f);
+    CHECK(za_audio_offline_gain(street,"shop")==0);
+
+    u32 cast=0, lines=0;
+    for (u32 i=0; i<source->char_count; ++i) {
+        const za_char_runtime *actor=source->chars+i;
+        if (!(actor->role_flags & ZA_CHAR_NPC)) continue;
+        ++cast;
+        char script[128];
+        memcpy(script,actor->dialogue,sizeof(script));
+        char *line=script;
+        while (*line) {
+            char *next=strchr(line,'|');
+            if (next) *next=0;
+            CHECK(za_audio_dialogue(inside,i,actor->name,line));
+            f32 activity=0;
+            for (u32 j=0; j<60; ++j) {
+                CHECK(za_audio_render(inside,b,800));
+                f32 level=za_audio_mouth(inside);
+                activity=ZA_MAX(activity,level);
+            }
+            CHECK(activity>.01f);
+            ++lines;
+            if (!next) break;
+            line=next+1;
+        }
+    }
+    CHECK(cast==64 && lines==86);
+    CHECK(!za_audio_dialogue(inside,1,"Haru","different script"));
+    CHECK(za_audio_render(inside,b,800) && za_audio_mouth(inside)==0);
+    printf("[test] %u voiced actors, %u pages, rapid skips and subtitle fallback passed\n",cast,lines);
+
+    za_audio_set_levels(street,(za_audio_levels){0,0,0,0});
+    za_audio_update(street,&view,eye,0);
+    for (u32 j=0; j<360; ++j) CHECK(za_audio_render(street,a,800));
+    for (u32 i=0; i<ZA_ARRAY_LEN(a); ++i) CHECK(a[i]==0);
+    za_audio_set_levels(street,(za_audio_levels){0,0,1,1});
+    for (u32 k=0; k<ZA_SFX_COUNT; ++k) {
+        za_audio_play_ui(street,k);
+        bool heard=false;
+        for (u32 j=0; j<90; ++j) {
+            CHECK(za_audio_render(street,a,800));
+            for (u32 i=0; i<ZA_ARRAY_LEN(a); ++i) if (a[i]) heard=true;
+        }
+        CHECK(heard);
+    }
+    CHECK(!za_audio_render(NULL,a,1));
+    view.eye_room=NULL;
+    view.near_door=NULL;
+    view.mood=ZA_MOOD_DAY;
+    view.time_sec=0;
+    za_audio_set_levels(street,(za_audio_levels){1,1,1,1});
+    za_audio_update(street,&view,za_v3(0,1.5f,66),0);
+    for (u32 j=0; j<120; ++j) CHECK(za_audio_render(street,a,800));
+    CHECK(za_audio_offline_gain(street,"quay")>.30f && za_audio_offline_gain(street,"rail")>.19f);
+    view.mood=ZA_MOOD_DUSK;
+    za_audio_update(street,&view,za_v3(0,1.5f,18),0);
+    for (u32 j=0; j<120; ++j) CHECK(za_audio_render(street,a,800));
+    CHECK(za_audio_offline_gain(street,"water")>.2f && za_audio_offline_gain(street,"rail")==0);
+    CHECK(za_audio_offline_gain(street,"night")>.30f && za_audio_offline_gain(street,"crickets")>.2f);
+    view.mood=ZA_MOOD_GOLDEN;
+    za_audio_update(street,&view,za_v3(0,1.5f,18),0);
+    for (u32 j=0; j<120; ++j) CHECK(za_audio_render(street,a,800));
+    CHECK(za_audio_offline_gain(street,"sunset")>.30f);
+    const za_char_runtime *npc=source->chars+1;
+    CHECK(za_audio_dialogue(street,1,npc->name,"See the star on that clock?"));
+    for (u32 j=0; j<30; ++j) CHECK(za_audio_render(street,a,800));
+    CHECK(za_audio_offline_gain(street,"sunset")<.15f);
+    CHECK(!za_audio_dialogue(street,ZA_INVALID_INDEX,NULL,NULL));
+    for (u32 j=0; j<180; ++j) CHECK(za_audio_render(street,a,800));
+    CHECK(za_audio_offline_gain(street,"sunset")>.30f);
+    printf("[test] rail, water, time of day, voice ducking, effects and mute passed\n");
     za_audio_destroy(inside);
     za_audio_destroy(street);
     za_arena_mark_pop(arena,mark);
@@ -1361,7 +1438,7 @@ static void test_asterfall(za_config cfg, za_arena *arena, za_scene *scene) {
     za_scene_cull(scene, NULL);
     memcpy(scene->chars, original, bytes);
     za_arena_mark_pop(arena, mark);
-    printf("[test] Asterfall entries, bridges, steps, gate, photo views, camera, %u walkers, dialogue and transit passed\n", residents);
+    printf("[test] Shiomi entries, bridges, steps, gate, photo views, camera, %u walkers, dialogue and transit passed\n", residents);
 }
 
 int main(int argc, char **argv) {

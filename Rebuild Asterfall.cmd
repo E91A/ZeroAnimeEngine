@@ -1,5 +1,3 @@
 @echo off
-setlocal
-cd /d "%~dp0"
-python -B builder\build_asterfall.py %*
+call "%~dp0Rebuild Shiomi.cmd" %*
 exit /b %ERRORLEVEL%

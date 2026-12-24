@@ -5,4 +5,5 @@
 *.zarig binary
 *.zascene binary
 *.zatex binary
+*.zabank binary
 *.png binary

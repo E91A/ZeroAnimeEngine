@@ -303,7 +303,7 @@ float4 shade_environment(VSOut i, bool world) {
         float ground_shop = smoothstep(5.4, 3.6, i.world_pos.y);
         float upper_cell = za_hash21(float2(floor((i.world_pos.x + i.world_pos.z) * 0.32), floor(i.world_pos.y * 0.30)));
         float warm_lit = max(ground_shop * 0.92, step(0.42, upper_cell) * 0.80) * evening;
-        // In Asterfall only upright panes look into lit rooms. The sloped
+        // In Shiomi only upright panes look into lit rooms. The sloped
         // vehicle glazing picks up the sky and its own dark blue tint.
         if ((u_scene_flags & ZA_SCENE_ASTERFALL) && abs(n.y) > 0.15) {
             warm_lit = 0.0;

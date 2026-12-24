@@ -1,14 +1,14 @@
-# Asterfall
+# Shiomi
 
-[Explore all 519 buildings](ASTERFALL_INTERIORS.md) · [Play the city](../Play%20Asterfall.cmd) · [Build and export](#run-or-rebuild)
+[Explore all 519 buildings](ASTERFALL_INTERIORS.md) · [Play the city](../Play%20Shiomi.cmd) · [Build and export](#run-or-rebuild)
 
-![Asterfall's palace, market, station and canal](media/asterfall.png)
+![Shiomi's palace, market, station and canal](media/asterfall.png)
 
 ## A walk through the city
 
 Choose **Building directory** or press `M` on the title screen. Type a number, select an address from the list or click a roof. Start at the door and walk straight in. See the [interior guide](ASTERFALL_INTERIORS.md) for a bakery visit, a climb to a sleeping loft, the royal hall and an observatory lift ride.
 
-Choose **Explore Asterfall** to start on Starwater Bridge and retrace the uncut walk to the palace. Walk north between the blue standards, past the flower cart at Star Books and the market stalls. Climb the Astral Steps and go under the clock arch to reach the fountain on Crown Terrace. Look back through the arch to see the shops descending toward the canal.
+Choose **Explore Shiomi** to start on Starwater Bridge and retrace the uncut walk to the palace. Walk north between the blue standards, past the flower cart at Star Books and the market stalls. Climb the Astral Steps and go under the clock arch to reach the fountain on Crown Terrace. Look back through the arch to see the shops descending toward the canal.
 
 Choose **Market at Sunset** for warm light across the storefronts. Walk down Bell Lane or Orchard Lane to take a quieter bridge across the water. Three stone crossings join the districts.
 
@@ -38,23 +38,23 @@ Use Photo Mode to visit the market, canal, station and aerial map.
 
 ## Visual references
 
-- The [capital artwork in Cubed3’s Black Clover review](https://www.cubed3.com/features/anime-reviews/black-clover-season-one-part-2) suggested the layers of brightly tiled roofs and the taller conical spires. Asterfall’s own silhouette builds toward a gold astronomical dial. The gatehouse, palace and clock line up from the center of the bridge.
+- The [capital artwork in Cubed3’s Black Clover review](https://www.cubed3.com/features/anime-reviews/black-clover-season-one-part-2) suggested the layers of brightly tiled roofs and the taller conical spires. Shiomi’s own silhouette builds toward a gold astronomical dial. The gatehouse, palace and clock line up from the center of the bridge.
 - In [Cartoon Brew’s interview with the Solo Leveling team](https://www.cartoonbrew.com/anime/from-light-novel-to-anime-sensation-solo-leveling-producer-and-action-director-discuss-the-breakout-hit-242140.html), the action director discusses staging scenes around the urban background. [Crunchyroll’s episode recap](https://www.crunchyroll.com/news/features/2024/1/23/solo-leveling-episode-3-recap) describes gates as part of daily life. Glass Quay places its glowing ring between ordinary businesses, crosswalks, a taxi and a passing train.
 - The [Violet Evergarden art team’s discussion of world building](https://tv.violet-evergarden.jp/special/worldtour/) informed the attention to street-level life. Shop lettering, striped awnings, lamp brackets, flower boxes, benches and moored boats give the two banks a human scale.
 
-The street plan, skyline, meshes, painted motifs and star emblem were created for this city. The game, exchange model and film use original environment art. The walkthrough uses an original instrumental score. Gameplay retains the engine’s existing ambient sound.
+The street plan, skyline, meshes, painted motifs and star emblem were created for this city. The game, exchange model and film use original environment art. The walkthrough and gameplay use the same [dynamic soundtrack and English voice cast](SOUND.md).
 
 ## Run or rebuild
 
-The [portable build](../builder/package_asterfall.py) needs Windows x64, AVX2 and Direct3D 12. Extract the entire folder and open `Play Asterfall.cmd`. The app chooses DXR on supported hardware and uses the compute tracer as a fallback.
+The [portable build](../builder/package_asterfall.py) needs Windows x64, AVX2 and Direct3D 12. Extract the entire folder and open `Play Shiomi.cmd`. The app chooses DXR on supported hardware and uses the compute tracer as a fallback.
 
 In the engine workspace, the original launcher and the executable with no arguments open Nagisa Town. The city has a separate launcher. The commands below run from the project root in PowerShell.
 
 ```powershell
-& '.\Play Asterfall.cmd'
-& '.\Play Asterfall.cmd' --play --width 1920 --height 1080
-& '.\Play Asterfall.cmd' --arrival quay
-& '.\Play Asterfall.cmd' --view gate
+& '.\Play Shiomi.cmd'
+& '.\Play Shiomi.cmd' --play --width 1920 --height 1080
+& '.\Play Shiomi.cmd' --arrival quay
+& '.\Play Shiomi.cmd' --view gate
 .\build\ZeroAnimeEngine.exe --scene assets/scenes/asterfall.zascene --view canal --mood golden --no-hud --width 1920 --height 1080 --benchmark --frames 60 --shot build/canal.png
 ```
 
@@ -64,15 +64,15 @@ Photo Mode cycles through 89 views, including `citadel`, `harbor`, `market`, `ga
 
 - [build_asterfall.py](../builder/build_asterfall.py) assembles the street plan, collision volumes, arrival markers, camera angles, dialogue and walking paths. The district modules cover the [palace and market](../builder/asterfall_old_town.py), [canal](../builder/asterfall_canal.py), [shop details](../builder/asterfall_crafts.py), [Glass Quay](../builder/asterfall_quay.py), [street furniture and transit](../builder/asterfall_transport.py) and [hills and high-rises](../builder/asterfall_scenery.py).
 - [Materials](../builder/asterfall_materials.py), [sky](../builder/asterfall_sky.py) and [ground illumination](../builder/asterfall_lighting.py) are generated locally. Rebuilding the environment needs Python 3, NumPy and Pillow. It uses the installed fonts for sign lettering. This build used Python 3.13 on Windows with Georgia, Arial and Malgun Gothic. Retain the shipped character assets for play.
-- [Rebuild Asterfall.cmd](../Rebuild%20Asterfall.cmd) builds 149 environment meshes, the city textures, four wardrobe rigs, the scene and the directory. See the [interior sources and validation steps](ASTERFALL_INTERIORS.md#building-the-interiors). `--mesh-only` skips the painted textures and sky, and still updates ground light. Run [build.cmd](../build.cmd) for native changes.
-- [Export Asterfall.cmd](../Export%20Asterfall.cmd) reads the current compiled scene and writes `build/city/Asterfall.glb`. With Blender 5.2 it also generates and reopens `Asterfall.blend`. Set the `BLENDER` environment variable to the path to `blender.exe` if installed elsewhere. Save edits under a different name before regenerating these two outputs.
+- [Rebuild Shiomi.cmd](../Rebuild%20Shiomi.cmd) builds 149 environment meshes, the city textures, four wardrobe rigs, the scene and the directory. See the [interior sources and validation steps](ASTERFALL_INTERIORS.md#building-the-interiors). `--mesh-only` skips the painted textures and sky, and still updates ground light. Run [build.cmd](../build.cmd) for native changes.
+- [Export Shiomi.cmd](../Export%20Shiomi.cmd) reads the current compiled scene and writes `build/city/Shiomi.glb`. With Blender 5.2 it also generates and reopens `Shiomi.blend`. Set the `BLENDER` environment variable to the path to `blender.exe` if installed elsewhere. Save edits under a different name before regenerating these two outputs.
 - The editable models contain the environment, cameras, train and three airships. The GLB has 13 embedded images. Interior names start with the same three-digit addresses as the game. Tower floors additionally carry their stop names. The Blender project adds a packed sky, daylight rig, collections for districts, interiors and towers and a 24 fps timeline. The transport animation loops in about 23.6 seconds. Materials approximate the engine in standard glTF. The cast, collisions, live lighting changes, ray tracing and animated water are native game features. In Blender, use the scene camera and Material Preview or press F12.
 - Run `python -B builder/package_asterfall.py --verify` to recreate and test the ZIP on a DXR-capable machine. Omit `--verify` to package without launching the GPU checks.
 - Run `.\build.cmd tour` followed by `python -B tools/asterfall_tour.py` to recreate the film. The capture tool runs a 60 Hz simulation, records every second frame at 3840 × 2160 and pipes the frames to FFmpeg for a 1920 × 1080, 30 fps H.264 movie with stereo AAC. This requires NumPy and an FFmpeg build with libx264.
 
 ## Rendering and validation
 
-Asterfall contains 3,207 environment instances using 149 meshes. Their combined 15,486,146 triangles include the repeated room layouts on every floor. The engine submits only the relevant floors and culls the exterior in enclosed rooms. The static ray structures contain 21,000 opaque and 3,312 foliage triangles. The ground light map combines local lamp irradiance with occlusion around buildings and street furniture. Indoor light and contact shadows are baked into shared surfaces and a floor atlas.
+Shiomi contains 3,207 environment instances using 149 meshes. Their combined 15,486,146 triangles include the repeated room layouts on every floor. The engine submits only the relevant floors and culls the exterior in enclosed rooms. The static ray structures contain 21,000 opaque and 3,312 foliage triangles. The ground light map combines local lamp irradiance with occlusion around buildings and street furniture. Indoor light and contact shadows are baked into shared surfaces and a floor atlas.
 
 The [format notes](FORMATS.md) describe the material, scene, role and motion flags. Read the [interior benchmark report](INTERIOR_PERFORMANCE.md) for updated DXR and compute results, and the [interior guide](ASTERFALL_INTERIORS.md) for traversal and rendering tests.
 

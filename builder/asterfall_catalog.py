@@ -11,7 +11,7 @@ def read_scene(path):
             return struct.unpack(fmt, f.read(struct.calcsize(fmt)))
         h = read(za._FMT_SCENE_HDR)
         if h[0] != za.ZA_MAGIC_SCENE or not h[11] & za.ZA_SCENE_ROOMS:
-            raise ValueError("Expected Asterfall with rooms")
+            raise ValueError("Expected Shiomi with rooms")
         refs = [read(za._FMT_REF)[0].split(b"\0")[0].decode() for _ in range(sum(h[2:6]))]
         instances = [read(za._FMT_INST) for _ in range(h[6])]
         people = [read(za._FMT_CHAR) for _ in range(h[7])]

@@ -102,7 +102,7 @@ Playable town scene manifest and collision geometry.
 - `za_scene_ramp` (48 B): `f32 min_x, min_z, max_x, max_z, y00, y10, y01, y11; u32 flags, reserved[3]` (`y00` at `(min_x, min_z)`, `y10` at `(max_x, min_z)`, `y01` at `(min_x, max_z)`, `y11` at `(max_x, max_z)`).
 - `za_scene_camera_desc` (64 B): `char name[32]; f32 eye[3], aim[3], fov_deg; u32 mood`.
 
-### Asterfall and version 1 compatibility
+### Shiomi and version 1 compatibility
 
 All original records retain their offsets and sizes. Scene and mesh headers now use previously reserved space for the building count and optional lift destination labels. Older scenes with zero rooms end after their camera array.
 
@@ -130,4 +130,4 @@ Exterior instances precede the sorted room spans. Flag `1=LIFT` orders the floor
 
 The interpretation of the signed 16-bit `smooth_normal` field depends on the instance. For the shared door mesh, XYZ stores world travel divided by eight as signed normalized values. W stores the raw room index. For cabins, XYZ is the local travel vector. Floor and rug vertices use XY for normalized light atlas coordinates. Positive Z selects RG, negative selects BA and zero disables sampling. Attribute tables built at upload time preserve all 48 original vertex bytes.
 
-The host and character masks in bits 8 to 15 of `role_flags` select matching wearable submeshes on the four Asterfall rigs. Submesh flags use the same mask. Eyelid coordinates are encoded in vertex color RG on marked eye surfaces. The original character assets and animation format are unchanged.
+The host and character masks in bits 8 to 15 of `role_flags` select matching wearable submeshes on the four Shiomi rigs. Submesh flags use the same mask. Eyelid coordinates are encoded in vertex color RG on marked eye surfaces. The original character assets and animation format are unchanged.

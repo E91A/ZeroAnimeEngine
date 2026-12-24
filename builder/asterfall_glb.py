@@ -1,4 +1,4 @@
-"""Convert the native Asterfall environment into a self-contained glTF 2.0 binary.
+"""Convert the native Shiomi environment into a self-contained glTF 2.0 binary.
 
 The single source of geometry is the shipped scene. The exchange model carries
 the same instances, UVs, colors and camera lenses, plus a looping transit take.
@@ -77,8 +77,8 @@ def linear(colors):
 class Exchange:
     def __init__(self, root):
         self.root = root
-        self.doc = dict(asset=dict(version="2.0", generator="ZeroAnimeEngine / Asterfall"),
-                        scene=0, scenes=[dict(name="Asterfall", nodes=[])], nodes=[], meshes=[],
+        self.doc = dict(asset=dict(version="2.0", generator="ZeroAnimeEngine / Shiomi"),
+                        scene=0, scenes=[dict(name="Shiomi", nodes=[])], nodes=[], meshes=[],
                         materials=[], textures=[], images=[], cameras=[], accessors=[], bufferViews=[],
                         samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)])
         self.blob = bytearray()
@@ -218,7 +218,7 @@ class Exchange:
         with open(self.root / "assets/scenes/asterfall.zascene", "rb") as f:
             h = header(f, za._FMT_SCENE_HDR, za.ZA_MAGIC_SCENE)
             if not h[11] & za.ZA_SCENE_ASTERFALL:
-                raise ValueError("Expected Asterfall")
+                raise ValueError("Expected Shiomi")
             paths = [string(record(f, za._FMT_REF)[0]) for _ in range(sum(h[2:6]))]
             for path in paths[:h[2]]:
                 self.mesh(path)
@@ -301,7 +301,7 @@ class Exchange:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--output", type=Path, default=ROOT/"build/city/Asterfall.glb")
+    parser.add_argument("--output", type=Path, default=ROOT/"build/city/Shiomi.glb")
     args = parser.parse_args()
     model = Exchange(args.root)
     count = model.convert()

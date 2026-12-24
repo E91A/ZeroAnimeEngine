@@ -6,7 +6,7 @@ const char *za_district_name(u32 district) {
         "Aster Market", "Astral Steps", "Crown Terrace", "Glass Quay", "West Meadow",
         "Linden Hills", "Meridian West", "Meridian East", "Meridian South"
     };
-    return district < ZA_ARRAY_LEN(names) ? names[district] : "Asterfall";
+    return district < ZA_ARRAY_LEN(names) ? names[district] : "Shiomi";
 }
 
 static u32 wrap_row(u32 n, i32 i) {

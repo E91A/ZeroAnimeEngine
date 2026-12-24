@@ -1,302 +1,279 @@
 #include "za_audio.h"
-
+#include "za_soundbank.h"
 #include <windows.h>
 #include <mmsystem.h>
+#include <stdio.h>
 
-#define ZA_AUDIO_BUF_COUNT 4u
-#define ZA_AUDIO_BUF_FRAMES 1024u
-#define ZA_AUDIO_MAX_VOICES 8u
-#define ZA_AUDIO_UI_Q_MASK 15u
+#define ZA_AUDIO_BUF_COUNT 3u
+#define ZA_AUDIO_BUF_FRAMES 512u
+#define EVENT_CAP 32u
+#define VARIANTS 4u
 
-typedef struct za_voice {
-    bool active;
-    bool noise_mode;
-    f32  freq;
-    f32  phase;
-    f32  env;
-    f32  attack;
-    f32  decay;
-    f32  gain;
-    f32  pan;
-    f32  harm2;
-    f32  harm3;
-    f32  lp;
-} za_voice;
+typedef enum surface { STONE, WOOD, TILE, MARBLE, GRASS, METAL, SURFACES } surface;
+typedef enum layer {
+    BRIDGE, MARKET, QUAY, SUNSET, NIGHT, HOME, SHOP, PALACE,
+    STREET, CROWD, WATER, CRICKETS, RAIL, HEARTH, CUPS, HALL, ROOM, MOTOR, LAYERS
+} layer;
+static const char *const tracks[LAYERS] = {
+    "bridge","market","quay","sunset","night","home","shop","palace",
+    "street","crowd","water","crickets","rail","hearth","teacups","hall","room","motor"
+};
+static const char *const effects[ZA_SFX_COUNT] = {
+    "cursor","confirm","back","mood","talk","photo","lift","shopbell",
+    "open","close","jump","land"
+};
 
-typedef enum za_footing {
-    ZA_STEP_STREET, ZA_STEP_WOOD, ZA_STEP_TILE, ZA_STEP_HALL
-} za_footing;
+typedef struct cue {
+    const za_clip *clip;
+    f32 gain, pan;
+} cue;
+
+typedef struct playback {
+    cue sound;
+    u32 cursor;
+    f32 gain;
+} playback;
 
 struct za_audio {
     bool enabled;
     volatile LONG running;
-    volatile LONG mood;
-    volatile LONG step_write;
-    LONG step_read;
-    volatile LONG step;
-    volatile LONG enclosure_q;
-    u32 last_room; /* Game thread only. */
-    f32 enclosure; /* Mixer thread only. */
-    volatile LONG ui_write;
-    LONG ui_read;
-    u32 ui_queue[ZA_AUDIO_UI_Q_MASK + 1u];
-
     HWAVEOUT hwo;
-    HANDLE evt;
-    HANDLE thread;
+    HANDLE evt, thread;
     WAVEHDR headers[ZA_AUDIO_BUF_COUNT];
     i16 pcm[ZA_AUDIO_BUF_COUNT][ZA_AUDIO_BUF_FRAMES * ZA_AUDIO_CH];
 
-    u32 rng;
-    f64 t_sec;
-    f32 g_day;
-    f32 g_golden;
-    f32 g_dusk;
-    f32 pink_l;
-    f32 pink_r;
-    f32 breeze_l;
-    f32 breeze_r;
-    f32 cic_lp;
-    f32 cic_phase;
-    f32 cic_fm;
-    f32 crk_phase;
-    f32 furin_timer;
-    f32 step_pan_sign;
-    za_voice voices[ZA_AUDIO_MAX_VOICES];
+    za_bank beds, events;
+    const za_clip *fx[ZA_SFX_COUNT], *steps[SURFACES][VARIANTS];
+
+    /* Only the game thread sees scene pointers. */
+    za_audio_levels levels;
+    u32 rng, last_step, last_room, door, previous_line, serial;
+    bool left, initialized;
+    u32 stride[ZA_MAX_CHARS];
+    za_vec3 right;
+
+    /* Game -> mixer. Bounded SPSC queue for impulses, latest value wins
+       for continuous parameters and dialogue (even when skipping fast). */
+    cue queue[EVENT_CAP];
+    volatile LONG write, read, request, target[LAYERS], meter, speech_volume;
+    volatile LONG train_pan, reflections;
+
+    /* Owned solely by the mixer, including the decoder scratch space. */
+    za_stream streams[LAYERS];
+    playback shots[12], speech[2];
+    u32 line;
+    f32 duck, limiter;
+    f32 delay[4096], reverb;
+    u32 delay_head;
 };
 
-static f32 audio_rand_sym(u32 *s) {
-    u32 x = *s;
-    x ^= x << 13;
-    x ^= x >> 17;
-    x ^= x << 5;
-    *s = x ? x : 0x6D2B79F5u;
-    return ((f32)(x & 0x00FFFFFFu) / (f32)0x00800000u) - 1.0f;
+static u32 load_control(volatile LONG *p) {
+    return (u32)InterlockedCompareExchange(p,0,0);
 }
 
-static f32 audio_rand_01(u32 *s) {
-    return audio_rand_sym(s) * 0.5f + 0.5f;
+static void enqueue(za_audio *a, cue event) {
+    u32 w = (u32)a->write;
+    event.gain*=a->levels.effects;
+    if (!event.gain) return;
+    if (w-load_control(&a->read) >= EVENT_CAP) return;
+    a->queue[w%EVENT_CAP] = event;
+    InterlockedExchange(&a->write,(LONG)(w+1));
 }
 
-static void spawn_voice(za_audio *a, f32 freq, f32 gain, f32 decay, f32 pan,
-                        f32 harm2, f32 harm3, bool noise_mode) {
-    int slot = 0;
-    f32 lowest = 1e9f;
-    for (int i = 0; i < (int)ZA_AUDIO_MAX_VOICES; ++i) {
-        if (!a->voices[i].active) {
-            slot = i;
+void za_audio_set_levels(za_audio *a, za_audio_levels levels) {
+    if (!a) return;
+    a->levels=levels;
+    InterlockedExchange(&a->speech_volume,(LONG)(levels.speech*1000.f+.5f));
+}
+
+#ifdef ZA_VALIDATE_GPU
+f32 za_audio_offline_gain(const za_audio *a, const char *name) {
+    if (a && !a->hwo)
+        for (u32 i=0; i<LAYERS; ++i)
+            if (!strcmp(name,tracks[i])) return a->streams[i].gain;
+    return -1.f;
+}
+#endif
+
+void za_audio_play_ui(za_audio *a, u32 kind) {
+    static const f32 gains[ZA_SFX_COUNT] = {
+        .13f,.18f,.18f,.22f,.13f,.20f,.22f,.24f,.21f,.23f,.16f,.31f
+    };
+    if (a && a->enabled && kind<ZA_SFX_COUNT)
+        enqueue(a,(cue){a->fx[kind],gains[kind],0});
+}
+
+static const za_clip *dialogue(const za_audio *a, u32 id, const char *name, const char *line) {
+    /* Match both the actor slot and the exact localized text. Stale content
+       must fall back to subtitles, never to a different character's line. */
+    u32 h = 2166136261u;
+    const char *parts[] = {name,"|",line};
+    for (u32 i=0; i<ZA_ARRAY_LEN(parts); ++i)
+        for (const char *p=parts[i]; *p; ++p) h = (h^(u8)*p)*16777619u;
+    char key[32];
+    snprintf(key,sizeof(key),"npc%u_%08x",id,h);
+    return za_bank_find(&a->events,key);
+}
+
+bool za_audio_dialogue(za_audio *a, u32 id, const char *name, const char *line) {
+    if (!a || !a->enabled || (!line && !a->previous_line)) return false;
+    const za_clip *clip = name && line && a->levels.speech>0 ? dialogue(a,id,name,line) : NULL;
+    u32 entry = clip ? (u32)(clip-a->events.index)+1u : 0;
+    if (entry!=a->previous_line) {
+        a->previous_line = entry;
+        /* Even a close and reopen between mixer callbacks must restart. */
+        ++a->serial;
+        InterlockedExchange(&a->request,(LONG)((a->serial<<16)|entry));
+    }
+    return clip!=NULL;
+}
+
+f32 za_audio_mouth(za_audio *a) {
+    return a && a->enabled ? load_control(&a->meter)*.001f : 0;
+}
+
+static void start_events(za_audio *a) {
+    u32 w = load_control(&a->write);
+    for (u32 r=(u32)a->read; r!=w; ++r) {
+        cue sound = a->queue[r%EVENT_CAP];
+        InterlockedExchange(&a->read,(LONG)(r+1));
+        for (u32 i=0; i<ZA_ARRAY_LEN(a->shots); ++i) {
+            if (a->shots[i].sound.clip) continue;
+            a->shots[i] = (playback){sound,0,sound.gain};
             break;
         }
-        if (a->voices[i].env < lowest) {
-            lowest = a->voices[i].env;
-            slot = i;
-        }
     }
-    za_voice *v = &a->voices[slot];
-    v->active = true;
-    v->noise_mode = noise_mode;
-    v->freq = freq;
-    v->phase = 0.0f;
-    v->env = 0.0f;
-    v->attack = noise_mode ? 0.002f : 0.004f;
-    v->decay = decay;
-    v->gain = gain;
-    v->pan = za_clampf(pan, -1.0f, 1.0f);
-    v->harm2 = harm2;
-    v->harm3 = harm3;
-    v->lp = 0.0f;
+    u32 next = load_control(&a->request);
+    if (a->line==next) return;
+    a->line = next;
+    next &= 0xffffu;
+    if (a->speech[0].sound.clip) {
+        a->speech[1] = a->speech[0];
+        a->speech[1].sound.gain=0;
+    }
+    const za_clip *clip = next ? &a->events.index[next-1] : NULL;
+    f32 gain=load_control(&a->speech_volume)*.00075f;
+    a->speech[0] = (playback){{clip,gain,0},0,0};
 }
 
-static void trigger_ui_sfx(za_audio *a, u32 kind, za_mood mood) {
-    switch (kind) {
-    case ZA_SFX_UI_MOVE:
-        spawn_voice(a, 659.25f, 0.08f, 0.14f, 0.0f, 0.18f, 0.0f, false);
-        break;
-    case ZA_SFX_UI_CONFIRM:
-        spawn_voice(a, 523.25f, 0.11f, 0.42f, -0.18f, 0.24f, 0.06f, false);
-        spawn_voice(a, 783.99f, 0.09f, 0.56f, 0.18f, 0.20f, 0.05f, false);
-        break;
-    case ZA_SFX_UI_BACK:
-        spawn_voice(a, 587.33f, 0.08f, 0.20f, 0.12f, 0.18f, 0.0f, false);
-        spawn_voice(a, 440.00f, 0.08f, 0.34f, -0.12f, 0.14f, 0.0f, false);
-        break;
-    case ZA_SFX_UI_MOOD: {
-        f32 root = mood == ZA_MOOD_DAY ? 523.25f : (mood == ZA_MOOD_GOLDEN ? 440.00f : 349.23f);
-        spawn_voice(a, root, 0.10f, 0.90f, -0.25f, 0.20f, 0.06f, false);
-        spawn_voice(a, root * 1.5f, 0.08f, 1.10f, 0.22f, 0.15f, 0.04f, false);
-        spawn_voice(a, root * 2.0f, 0.05f, 1.25f, 0.0f, 0.10f, 0.0f, false);
-    } break;
-    case ZA_SFX_UI_TALK:
-        spawn_voice(a, 587.33f, 0.08f, 0.18f, -0.08f, 0.22f, 0.0f, false);
-        spawn_voice(a, 880.00f, 0.06f, 0.26f, 0.12f, 0.12f, 0.0f, false);
-        break;
-    case ZA_SFX_SHOP:
-        spawn_voice(a, 1318.51f, .046f, .92f, -.36f, .26f, .22f, false);
-        spawn_voice(a, 1975.53f, .026f, .47f,  .28f, .17f, .12f, false);
-        break;
-    case ZA_SFX_LIFT:
-        spawn_voice(a, 880.f, .062f, .70f, .13f, .15f, .07f, false);
-        spawn_voice(a, 660.f, .043f, .89f,-.13f, .16f, .05f, false);
-        break;
-    case ZA_SFX_UI_PHOTO:
-        spawn_voice(a, 0.0f, 0.12f, 0.03f, 0.0f, 0.0f, 0.0f, true);
-        spawn_voice(a, 1046.50f, 0.08f, 0.55f, 0.15f, 0.26f, 0.08f, false);
-        break;
-    default:
-        break;
+static f32 mix_event(za_audio *a, playback *voice, f32 (*mix)[2], u32 count) {
+    const za_clip *clip=voice->sound.clip;
+    if (!clip) return 0;
+    const i16 *data=(const i16 *)(a->events.view+clip->offset)+voice->cursor;
+    f32 pan=voice->sound.pan;
+    f32 energy=0;
+    u32 n=ZA_MIN(count,clip->frames-voice->cursor);
+    for (u32 i=0; i<n; ++i) {
+        voice->gain += .015f*(voice->sound.gain-voice->gain);
+        f32 y=data[i]*voice->gain;
+        mix[i][0] += y*(1-pan);
+        mix[i][1] += y*(1+pan);
+        energy += fabsf(y);
+    }
+    voice->cursor+=n;
+    if (voice->cursor==clip->frames || (!voice->sound.gain && voice->gain<.0005f))
+        voice->sound.clip=NULL;
+    return energy;
+}
+
+static void mix_block(za_audio *a, i16 *out, u32 n) {
+    f32 mix[ZA_AUDIO_BUF_FRAMES][2] = {0};
+    start_events(a);
+    bool speaking=a->speech[0].sound.clip!=NULL;
+    f32 amplitude = mix_event(a,a->speech,mix,n);
+    InterlockedExchange(&a->meter,(LONG)za_clampf(amplitude/(4.8f*n),0,1000));
+    mix_event(a,a->speech+1,mix,n);
+    for (u32 i=0; i<ZA_ARRAY_LEN(a->shots); ++i) mix_event(a,a->shots+i,mix,n);
+
+    /* Early reflections of game events only. Stereo beds and the score
+       already contain their own room tone. */
+    f32 send=load_control(&a->reflections)*.001f;
+    for (u32 i=0; i<n; ++i) {
+        u32 pos=a->delay_head++;
+        f32 l=a->delay[(pos-1561)&4095u], r=a->delay[(pos-2267)&4095u];
+        a->reverb+=(send-a->reverb)*.00025f;
+        a->delay[pos&4095u]=.5f*(mix[i][0]+mix[i][1])+.21f*(l+r);
+        mix[i][0]+=a->reverb*l;
+        mix[i][1]+=a->reverb*r;
+    }
+    a->duck=za_damp(a->duck,speaking ? 1.f : 0.f,speaking ? 28.f : 2.4f,(f32)n/ZA_AUDIO_SR);
+    for (u32 i=0; i<LAYERS; ++i) {
+        za_stream *s=a->streams+i;
+        f32 gain=load_control(&a->target[i])*.0001f;
+        bool music=i<STREET;
+        gain *= 1.f-a->duck*(music ? .72f : .52f);
+        /* Fade between cues slowly. Duck the active track much faster than
+           a zone change, without accelerating the departing track. */
+        f32 response = music ? .000033f : .00017f;
+        if (speaking && gain>0 && gain<s->gain) response=.00052f;
+        f32 pan=i==RAIL ? (i32)load_control(&a->train_pan)*.001f : 0;
+        za_stream_mix(&a->beds,s,mix,n,gain,response,pan);
+    }
+    for (u32 i=0; i<n; ++i) {
+        f32 peak=ZA_MAX(fabsf(mix[i][0]),fabsf(mix[i][1]));
+        a->limiter += (1-a->limiter)*.00014f;
+        if (peak*a->limiter>32000.f) a->limiter=32000.f/peak;
+        out[2*i]=(i16)(mix[i][0]*a->limiter);
+        out[2*i+1]=(i16)(mix[i][1]*a->limiter);
     }
 }
 
-static void trigger_step_sfx(za_audio *a, f32 speed_norm, za_footing floor) {
-    f32 s = za_clampf(speed_norm, 0.2f, 1.0f);
-    f32 pitch = 118.0f + audio_rand_sym(&a->rng) * 18.0f + s * 24.0f;
-    f32 pan = a->step_pan_sign * 0.18f;
-    a->step_pan_sign = -a->step_pan_sign;
-    if (floor == ZA_STEP_WOOD) {
-        spawn_voice(a, pitch*.79f, .059f*s, .153f, pan, .41f, .34f, false);
-        spawn_voice(a, pitch*3.1f, .019f, .06f, -pan, .2f, .16f, false);
-        spawn_voice(a, 0.f, .029f*s, .034f, pan, 0.f, 0.f, true);
-        return;
+static za_result allocate_mixer(za_audio **out, za_arena *arena) {
+    if (!out || !arena) return ZA_ERR_INVALID;
+    *out=NULL;
+    za_audio *a=ZA_PUSH_STRUCT(arena,za_audio);
+    if (!a) return ZA_ERR_MEMORY;
+    za_result rc=za_bank_open(&a->beds,"assets/audio/shiomi.zabank",2);
+    if (rc!=ZA_OK) return rc;
+    rc=za_bank_open(&a->events,"assets/audio/events.zabank",1);
+    if (rc!=ZA_OK) goto fail;
+    rc=ZA_ERR_FORMAT;
+    if (a->events.count>UINT16_MAX) goto fail;
+    for (u32 i=0; i<LAYERS; ++i) {
+        a->streams[i].clip=za_bank_find(&a->beds,tracks[i]);
+        if (!a->streams[i].clip) goto fail;
     }
-    if (floor == ZA_STEP_TILE || floor == ZA_STEP_HALL) {
-        f32 tail = floor == ZA_STEP_HALL ? .38f : .155f;
-        spawn_voice(a, pitch*1.24f, .057f*s, .072f, pan, .22f, .09f, false);
-        spawn_voice(a, pitch*4.28f, .014f, tail, -pan, .13f, .12f, false);
-        spawn_voice(a, 0.f, .043f*s, tail*.48f, pan, 0.f, 0.f, true);
-        return;
+    for (u32 i=0; i<ZA_SFX_COUNT; ++i) {
+        a->fx[i]=za_bank_find(&a->events,effects[i]);
+        if (!a->fx[i]) goto fail;
     }
-    spawn_voice(a, pitch, 0.075f * (0.65f + 0.35f * s), 0.07f, pan, 0.12f, 0.0f, false);
-    spawn_voice(a, 0.0f, 0.055f * (0.6f + 0.4f * s), 0.042f, pan, 0.0f, 0.0f, true);
+    for (u32 i=0; i<SURFACES; ++i) for (u32 j=0; j<VARIANTS; ++j) {
+        char key[32];
+        snprintf(key,sizeof(key),"step%u_%u",i,j);
+        a->steps[i][j]=za_bank_find(&a->events,key);
+        if (!a->steps[i][j]) goto fail;
+    }
+    a->right=za_v3(1,0,0);
+    a->rng=0x51A7BEEFu;
+    a->limiter=1.f;
+    za_audio_set_levels(a,(za_audio_levels){1,1,1,1});
+    *out=a;
+    return ZA_OK;
+fail:
+    za_bank_close(&a->beds);
+    za_bank_close(&a->events);
+    return rc;
 }
 
-static void mix_block(za_audio *a, i16 *out_pcm, u32 frames) {
-    static const f32 furin_notes[5] = { 1046.50f, 1174.66f, 1318.51f, 1567.98f, 1760.00f };
-    const f32 inv_sr = 1.0f / (f32)ZA_AUDIO_SR;
-    za_mood mood = (za_mood)InterlockedCompareExchange(&a->mood, 0, 0);
-    if (mood >= ZA_MOOD_COUNT) mood = ZA_MOOD_DAY;
+za_result za_audio_create_offline(za_audio **out, za_arena *arena) {
+    za_result rc=allocate_mixer(out,arena);
+    if (rc==ZA_OK) (*out)->enabled=true;
+    return rc;
+}
 
-    while (a->step_read != InterlockedCompareExchange(&a->step_write, 0, 0)) {
-        a->step_read++;
-        u32 step = (u32)InterlockedCompareExchange(&a->step, 0, 0);
-        trigger_step_sfx(a, (step & 0xffffu)*.001f, (za_footing)(step >> 16));
+bool za_audio_offline_speaking(const za_audio *a) {
+    return a && !a->hwo && a->speech[0].sound.clip;
+}
+
+bool za_audio_render(za_audio *a, i16 *stereo, u32 frames) {
+    if (!a || !a->enabled || a->hwo || !stereo) return false;
+    while (frames) {
+        u32 n=ZA_MIN(frames,ZA_AUDIO_BUF_FRAMES);
+        mix_block(a,stereo,n);
+        stereo+=n*2;
+        frames-=n;
     }
-    while (a->ui_read != InterlockedCompareExchange(&a->ui_write, 0, 0)) {
-        u32 idx = (u32)(a->ui_read & (LONG)ZA_AUDIO_UI_Q_MASK);
-        a->ui_read++;
-        trigger_ui_sfx(a, a->ui_queue[idx], mood);
-    }
-
-    f32 enclosure = (f32)InterlockedCompareExchange(&a->enclosure_q, 0, 0) * .001f;
-    f32 t_day = mood == ZA_MOOD_DAY ? 1.0f : 0.0f;
-    f32 t_gol = mood == ZA_MOOD_GOLDEN ? 1.0f : 0.0f;
-    f32 t_dsk = mood == ZA_MOOD_DUSK ? 1.0f : 0.0f;
-
-    for (u32 i = 0; i < frames; ++i) {
-        a->g_day = za_lerp(a->g_day, t_day, 0.00018f);
-        a->g_golden = za_lerp(a->g_golden, t_gol, 0.00018f);
-        a->g_dusk = za_lerp(a->g_dusk, t_dsk, 0.00018f);
-        a->t_sec += (f64)inv_sr;
-        f32 tf = (f32)a->t_sec;
-
-        f32 nl = audio_rand_sym(&a->rng);
-        f32 nr = audio_rand_sym(&a->rng);
-        a->pink_l = a->pink_l * 0.985f + nl * 0.045f;
-        a->pink_r = a->pink_r * 0.985f + nr * 0.045f;
-        a->breeze_l = a->breeze_l * 0.992f + a->pink_l * 0.08f;
-        a->breeze_r = a->breeze_r * 0.992f + a->pink_r * 0.08f;
-
-        f32 swell = 0.65f + 0.35f * sinf(tf * 0.56f);
-        f32 wave_lap = 0.45f + 0.55f * (0.5f + 0.5f * sinf(tf * 0.85f));
-        f32 breeze_gain = a->g_day * (0.20f * swell) + a->g_golden * (0.24f * wave_lap) + a->g_dusk * (0.28f * wave_lap);
-
-        f32 l = a->breeze_l * breeze_gain;
-        f32 r = a->breeze_r * breeze_gain;
-
-        f32 cic_amt = a->g_day * 1.0f + a->g_golden * 0.32f;
-        if (cic_amt > 0.002f) {
-            a->cic_fm += (3.8f + 0.4f * sinf(tf * 0.27f)) * ZA_TAU * inv_sr;
-            if (a->cic_fm > ZA_TAU) a->cic_fm -= ZA_TAU;
-            f32 mod = 0.55f + 0.45f * sinf(a->cic_fm);
-            f32 env = 0.55f + 0.45f * sinf(tf * 0.41f + 1.2f);
-            a->cic_phase += (3480.0f + 110.0f * sinf(a->cic_fm)) * ZA_TAU * inv_sr;
-            if (a->cic_phase > ZA_TAU) a->cic_phase -= ZA_TAU;
-            f32 raw = sinf(a->cic_phase) * 0.6f + nl * 0.25f;
-            a->cic_lp = a->cic_lp * 0.91f + raw * 0.09f;
-            f32 s = a->cic_lp * mod * env * cic_amt * 0.045f;
-            l += s * 0.92f;
-            r += s * 1.06f;
-        }
-
-        if (a->g_dusk > 0.002f) {
-            f32 cyc = fmodf(tf, 1.35f);
-            f32 chirp = 0.0f;
-            if (cyc < 0.075f) {
-                chirp = sinf(cyc * (ZA_PI / 0.075f));
-            } else if (cyc > 0.11f && cyc < 0.185f) {
-                chirp = sinf((cyc - 0.11f) * (ZA_PI / 0.075f));
-            }
-            a->crk_phase += 4060.0f * ZA_TAU * inv_sr;
-            if (a->crk_phase > ZA_TAU) a->crk_phase -= ZA_TAU;
-            f32 cs = sinf(a->crk_phase) * chirp * a->g_dusk * 0.014f;
-            l += cs * 1.1f;
-            r += cs * 0.72f;
-        }
-
-        /* Smooth at sample rate. Keep steps, speech cues and UI audible. */
-        a->enclosure = za_lerp(a->enclosure, enclosure, .00024f);
-        f32 outdoors = 1.f - .87f*a->enclosure;
-        l *= outdoors;
-        r *= outdoors;
-        a->furin_timer -= inv_sr;
-        if (a->furin_timer <= 0.0f) {
-            f32 chance = a->g_day * 1.0f + a->g_golden * 0.75f + a->g_dusk * 0.35f;
-            if (chance > 0.15f) {
-                u32 ni = (u32)(audio_rand_01(&a->rng) * 4.99f);
-                f32 base = furin_notes[ni] * (a->g_dusk > 0.5f ? 0.5f : 1.0f);
-                f32 pan = audio_rand_sym(&a->rng) * 0.65f;
-                spawn_voice(a, base, 0.032f * chance * outdoors, 1.6f, pan, 0.28f, 0.12f, false);
-            }
-            a->furin_timer = 5.5f + audio_rand_01(&a->rng) * 6.5f;
-        }
-
-        for (int vi = 0; vi < (int)ZA_AUDIO_MAX_VOICES; ++vi) {
-            za_voice *v = &a->voices[vi];
-            if (!v->active) continue;
-            if (v->attack > 0.0f) {
-                v->env += inv_sr / v->attack;
-                if (v->env >= 1.0f) {
-                    v->env = 1.0f;
-                    v->attack = 0.0f;
-                }
-            } else {
-                v->env *= expf(-inv_sr * (4.8f / ZA_MAX(v->decay, 0.01f)));
-                if (v->env < 0.0008f) {
-                    v->active = false;
-                    continue;
-                }
-            }
-            f32 sample;
-            if (v->noise_mode) {
-                f32 wn = audio_rand_sym(&a->rng);
-                v->lp = v->lp * 0.80f + wn * 0.20f;
-                sample = (wn - v->lp) * v->env * v->gain;
-            } else {
-                v->phase += v->freq * ZA_TAU * inv_sr;
-                if (v->phase > ZA_TAU) v->phase -= ZA_TAU;
-                f32 s = sinf(v->phase) + v->harm2 * sinf(v->phase * 2.0f) + v->harm3 * sinf(v->phase * 2.71f);
-                sample = s * v->env * v->gain;
-            }
-            f32 pl = 0.7071f * (1.0f - v->pan * 0.45f);
-            f32 pr = 0.7071f * (1.0f + v->pan * 0.45f);
-            l += sample * pl;
-            r += sample * pr;
-        }
-
-        l = tanhf(l * 1.15f) * 0.65f;
-        r = tanhf(r * 1.15f) * 0.65f;
-        out_pcm[i * 2u + 0u] = (i16)za_clampf(l * 32767.0f, -32767.0f, 32767.0f);
-        out_pcm[i * 2u + 1u] = (i16)za_clampf(r * 32767.0f, -32767.0f, 32767.0f);
-    }
+    return true;
 }
 
 static DWORD WINAPI audio_thread_proc(LPVOID param) {
@@ -314,31 +291,6 @@ static DWORD WINAPI audio_thread_proc(LPVOID param) {
     return 0;
 }
 
-static za_result allocate_mixer(za_audio **out, za_arena *arena) {
-    if (!out || !arena) return ZA_ERR_INVALID;
-    *out = NULL;
-    za_audio *a = ZA_PUSH_STRUCT(arena, za_audio);
-    if (!a) return ZA_ERR_MEMORY;
-    a->rng = 0x51A7BEEFu;
-    a->g_day = 1.0f;
-    a->furin_timer = 3.2f;
-    a->step_pan_sign = 1.0f;
-    *out = a;
-    return ZA_OK;
-}
-
-za_result za_audio_create_offline(za_audio **out, za_arena *arena) {
-    za_result rc = allocate_mixer(out,arena);
-    if (rc == ZA_OK) (*out)->enabled = true;
-    return rc;
-}
-
-bool za_audio_render(za_audio *audio, i16 *stereo, u32 frames) {
-    if (!audio || !audio->enabled || audio->hwo || !stereo) return false;
-    mix_block(audio,stereo,frames);
-    return true;
-}
-
 za_result za_audio_create(za_audio **out, za_arena *arena, bool disabled) {
     if (!out || !arena) return ZA_ERR_INVALID;
     *out = NULL;
@@ -347,7 +299,7 @@ za_result za_audio_create(za_audio **out, za_arena *arena, bool disabled) {
     if (rc != ZA_OK) return rc;
     za_audio *a = *out;
     HANDLE evt = CreateEventW(NULL, FALSE, FALSE, NULL);
-    if (!evt) return ZA_OK;
+    if (!evt) goto failed;
 
     WAVEFORMATEX wfx;
     memset(&wfx, 0, sizeof(wfx));
@@ -362,7 +314,7 @@ za_result za_audio_create(za_audio **out, za_arena *arena, bool disabled) {
     MMRESULT mr = waveOutOpen(&hwo, WAVE_MAPPER, &wfx, (DWORD_PTR)evt, 0, CALLBACK_EVENT);
     if (mr != MMSYSERR_NOERROR || !hwo) {
         CloseHandle(evt);
-        return ZA_OK;
+        goto failed;
     }
 
     a->evt = evt;
@@ -374,33 +326,26 @@ za_result za_audio_create(za_audio **out, za_arena *arena, bool disabled) {
         memset(&a->headers[b], 0, sizeof(WAVEHDR));
         a->headers[b].lpData = (LPSTR)a->pcm[b];
         a->headers[b].dwBufferLength = sizeof(a->pcm[b]);
-        waveOutPrepareHeader(a->hwo, &a->headers[b], sizeof(WAVEHDR));
+        if (waveOutPrepareHeader(a->hwo, &a->headers[b], sizeof(WAVEHDR))!=MMSYSERR_NOERROR) goto failed;
         mix_block(a, a->pcm[b], ZA_AUDIO_BUF_FRAMES);
-        waveOutWrite(a->hwo, &a->headers[b], sizeof(WAVEHDR));
+        if (waveOutWrite(a->hwo, &a->headers[b], sizeof(WAVEHDR))!=MMSYSERR_NOERROR) goto failed;
     }
 
     a->thread = CreateThread(NULL, 0, audio_thread_proc, a, 0, NULL);
-    if (!a->thread) {
-        InterlockedExchange(&a->running, 0);
-        waveOutReset(a->hwo);
-        for (u32 b = 0; b < ZA_AUDIO_BUF_COUNT; ++b) {
-            waveOutUnprepareHeader(a->hwo, &a->headers[b], sizeof(WAVEHDR));
-        }
-        waveOutClose(a->hwo);
-        CloseHandle(a->evt);
-        a->hwo = NULL;
-        a->evt = NULL;
-        a->enabled = false;
-    }
+    if (!a->thread) goto failed;
     return ZA_OK;
+failed:
+    za_audio_destroy(a);
+    *out=NULL;
+    return ZA_ERR_AUDIO;
 }
 
 void za_audio_destroy(za_audio *audio) {
-    if (!audio || !audio->enabled) return;
+    if (!audio) return;
     InterlockedExchange(&audio->running, 0);
     if (audio->evt) SetEvent(audio->evt);
     if (audio->thread) {
-        WaitForSingleObject(audio->thread, 1500u);
+        WaitForSingleObject(audio->thread, INFINITE);
         CloseHandle(audio->thread);
         audio->thread = NULL;
     }
@@ -416,50 +361,158 @@ void za_audio_destroy(za_audio *audio) {
         CloseHandle(audio->evt);
         audio->evt = NULL;
     }
+    za_bank_close(&audio->beds);
+    za_bank_close(&audio->events);
     audio->enabled = false;
 }
 
-void za_audio_update(za_audio *audio, const za_scene *s, za_vec3 ear, f32 step_speed) {
-    if (!audio || !audio->enabled) return;
-    InterlockedExchange(&audio->mood, (LONG)(s->mood < ZA_MOOD_COUNT ? s->mood : ZA_MOOD_DAY));
-    /* Follow the listener through the actual opening. Looking away from a
-       still-open door must not make the street go abruptly silent. */
-    const za_scene_room *eye = s->eye_room;
-    if (s->asset.rooms) {
-        f32 indoors = 0.f;
-        if (eye) {
-            za_vec3 sill = za_v3(eye->door[0], eye->door[1]+1.5f, eye->door[2]);
-            f32 range = za_v3_len(za_v3_sub(ear, sill));
-            f32 open = (f32)s->door_open[eye-s->asset.rooms] / 255.f;
-            indoors = 1.f - open*(1.f-za_smoothstep(.32f, 4.5f, range));
-        }
-        InterlockedExchange(&audio->enclosure_q,(LONG)(indoors*1000.f+.5f));
-    }
 
-    /* Footfalls and shop bells follow the actor, even in first person.
-       Publish only scalar data. The mixer never reads the scene. */
-    const za_scene_room *room = s->player_room;
-    u32 id = room ? (u32)(room-s->asset.rooms)+1u : 0u;
-    if (id && audio->last_room != id && (room->flags & ZA_ROOM_TIMBER) && s->hosts[id-1])
-        za_audio_play_ui(audio, ZA_SFX_SHOP);
-    audio->last_room = id;
-    if (step_speed > 0) {
-        za_footing material = ZA_STEP_STREET;
-        if (room) {
-            f32 area = (room->max[0]-room->min[0])*(room->max[2]-room->min[2]);
-            material = room->flags & ZA_ROOM_TIMBER ? ZA_STEP_WOOD :
-                       area > 210.f ? ZA_STEP_HALL : ZA_STEP_TILE;
-        }
-        u32 speed = (u32)(za_clampf(step_speed, .2f, 1.f)*1000.f);
-        InterlockedExchange(&audio->step,(LONG)(speed | ((u32)material << 16)));
-        InterlockedIncrement(&audio->step_write);
+static f32 proximity(f32 x, f32 inner, f32 outer) {
+    return 1.f-za_smoothstep(inner,outer,fabsf(x));
+}
+
+static surface floor_at(const za_scene *s, za_vec3 p) {
+    const za_scene_room *room=s->player_room;
+    if (room) {
+        if (za_room_in_cabin(s,room,p)) return METAL;
+        if (room->flags & ZA_ROOM_TIMBER) return WOOD;
+        if (room->district==2 || (room->flags & ZA_ROOM_LOOKOUT)) return MARBLE;
+        return TILE;
+    }
+    if (za_is_asterfall(s) && p.x < -52 && p.z<8 && p.y<.1f) return GRASS;
+    return STONE;
+}
+
+static void footfall(za_audio *a, surface ground, f32 speed) {
+    /* Rotate the four recordings per material without immediate repeats. */
+    a->rng ^= a->rng<<13;
+    a->rng ^= a->rng>>17;
+    a->rng ^= a->rng<<5;
+    a->last_step=(a->last_step+1+a->rng%(VARIANTS-1))%VARIANTS;
+    a->left=!a->left;
+    enqueue(a,(cue){a->steps[ground][a->last_step],.17f+.16f*za_clampf(speed,0,1),
+                    a->left ? -.12f : .12f});
+}
+
+static void passersby(za_audio *a, const za_scene *s, za_vec3 ear, f32 outside) {
+    for (u32 i=0; i<s->street_count; ++i) {
+        u32 id=s->active_chars[i];
+        const za_char_runtime *c=s->chars+id;
+        if (!(c->role_flags & ZA_CHAR_RESIDENT) || c->speed<=0) continue;
+        u32 stride=(u32)(c->route_time*c->speed/.9f+.31f*id);
+        if (stride==a->stride[id]) continue;
+        a->stride[id]=stride;
+        za_vec3 delta=za_v3_sub(c->pos,ear);
+        f32 d=za_v3_len(delta);
+        if (d>=8 || !a->initialized) continue;
+        f32 pan=.58f*za_v3_dot(delta,a->right)/ZA_MAX(1.f,d);
+        enqueue(a,(cue){a->steps[STONE][(stride+id)%VARIANTS],
+                        .11f*outside*proximity(d,1,8),pan});
     }
 }
 
-void za_audio_play_ui(za_audio *audio, u32 kind) {
-    if (!audio || !audio->enabled) return;
-    u32 idx = (u32)(audio->ui_write & (LONG)ZA_AUDIO_UI_Q_MASK);
-    audio->ui_queue[idx] = kind;
-    MemoryBarrier();
-    InterlockedIncrement(&audio->ui_write);
+static void entrances(za_audio *a, const za_scene *s) {
+    const za_scene_room *r=s->player_room;
+    u32 room=r ? (u32)(r-s->asset.rooms)+1 : 0;
+    const za_scene_room *nearby=r ? r : s->near_door;
+    u32 door=nearby ? (u32)(nearby-s->asset.rooms)+1 : 0;
+    if (door && s->door_open[door-1]<(door==a->door ? 30 : 170)) door=0;
+    if (a->initialized) {
+        if (a->door && a->door!=door) za_audio_play_ui(a,ZA_SFX_CLOSE);
+        if (door && door!=a->door) za_audio_play_ui(a,ZA_SFX_OPEN);
+        if (room && room!=a->last_room && s->hosts && s->hosts[room-1] && r->district!=2)
+            za_audio_play_ui(a,ZA_SFX_SHOP);
+    }
+    a->door=door;
+    a->last_room=room;
+    a->initialized=true;
+}
+
+static layer interior(const za_scene *s, const za_scene_room *r, za_vec3 ear, f32 *g, f32 amount) {
+    const char *name=r->name;
+    u32 level=za_room_level_at(s,r,ear.y);
+    if (level && (r->flags & ZA_ROOM_LIFT) && !s->lift.moving)
+        name=za_room_level_name(s,r,level);
+    bool cafe=strstr(name,"Coffee") || strstr(name,"Kettle") || strstr(name,"Bakery") ||
+              strstr(name,"Cafe") || strstr(name,"Banquet") || strstr(name,"Diner");
+    bool hall=r->district==2 || (r->flags & ZA_ROOM_LOOKOUT) || strstr(name,"Station") ||
+              strstr(name,"Gallery") || strstr(name,"Recital");
+    bool home=strstr(name,"House") || strstr(name,"Suite") || strstr(name,"Inn") ||
+              strstr(name,"Hotel") || strstr(name,"Reading") || strstr(name,"Library") ||
+              strstr(name,"Apartment") || strstr(name,"Office") || strstr(name,"Clinic");
+    if (strstr(name,"Garden")) g[STREET]+=.08f*amount;
+    if (strstr(name,"Tickets") || strstr(name,"Station")) g[CROWD]+=.09f*amount;
+    g[ROOM] = amount*(hall ? .025f : .12f);
+    if (hall) g[HALL]=amount*.14f;
+    if (cafe) g[CUPS]=amount*.16f;
+    if (home && (r->flags & ZA_ROOM_TIMBER)) g[HEARTH]=amount*.21f;
+    if (s->lift.moving) g[MOTOR]=amount*.18f*s->lift.closed;
+    if (hall) return PALACE;
+    if (home) return HOME;
+    if (strstr(name,"Club") || strstr(name,"Records") || strstr(name,"Studio") ||
+        strstr(name,"Arcade") || strstr(name,"Lounge")) return QUAY;
+    return SHOP;
+}
+
+void za_audio_update(za_audio *a, const za_scene *s, za_vec3 ear, f32 step_speed) {
+    if (!a || !a->enabled || !s) return;
+    bool city=za_is_asterfall(s);
+    bool dusk=s->mood==ZA_MOOD_DUSK;
+    f32 g[LAYERS]={0};
+    layer music=dusk ? NIGHT : s->mood==ZA_MOOD_GOLDEN ? SUNSET : BRIDGE;
+    f32 inside=0;
+    const za_scene_room *r=s->eye_room;
+    if (r) {
+        za_vec3 sill=za_v3(r->door[0],r->door[1]+1.5f,r->door[2]);
+        f32 open=s->door_open[r-s->asset.rooms]/255.f;
+        inside=1.f-open*proximity(za_v3_len(za_v3_sub(ear,sill)),.32f,4.5f);
+    }
+    f32 outside=1.f-.93f*inside;
+    g[STREET]=outside*(dusk ? .055f : .20f);
+    g[CRICKETS]=outside*(dusk ? .21f : s->mood==ZA_MOOD_GOLDEN ? .07f : 0);
+    if (city) {
+        /* Starwater spans z=10..26. The express uses the same local time
+           and transform as the rendered carriage, even outside the frustum. */
+        f32 altitude=proximity(ear.y,6,40);
+        g[WATER]=outside*altitude*.24f*proximity(ear.z-18,8,24);
+        f32 market=proximity(ear.z+3,10,26)*proximity(ear.x,23,54);
+        f32 quay=proximity(ear.z-67,28,53)*proximity(ear.x,48,90);
+        g[CROWD]=outside*altitude*(dusk ? .09f : .17f)*ZA_MAX(market,quay);
+        za_vec3 rail=za_v3(za_express_offset(s->time_sec),8.2f,66.f);
+        za_vec3 delta=za_v3_sub(rail,ear);
+        f32 distance=za_v3_len(delta);
+        g[RAIL]=outside*.21f*proximity(distance,12,48);
+        if (g[RAIL]>0)
+            InterlockedExchange(&a->train_pan,(LONG)(560*za_v3_dot(delta,a->right)/ZA_MAX(distance,6.f)));
+        passersby(a,s,ear,outside);
+        if (music==BRIDGE) {
+            if (market>.74f && ear.z<8) music=MARKET;
+            else if (ear.z>31) music=QUAY;
+            else if (ear.z<-35 && fabsf(ear.x)<54) music=PALACE;
+        }
+    }
+    g[music]=.36f;
+    if (r && inside>0) {
+        layer local=interior(s,r,ear,g,inside);
+        f32 blend=za_smoothstep(.15f,.85f,inside);
+        g[music]*=1.f-blend;
+        g[local]+=.29f*blend;
+    }
+    for (u32 i=0; i<LAYERS; ++i) {
+        f32 bus=i<STREET ? a->levels.music : a->levels.ambience;
+        LONG target=(LONG)(g[i]*bus*10000.f+.5f);
+        if (a->target[i]!=target) InterlockedExchange(&a->target[i],target);
+    }
+    LONG reflections=(LONG)(inside*(r && (r->district==2 || r->flags & ZA_ROOM_LOOKOUT) ? 210 : 58));
+    if (reflections!=a->reflections) InterlockedExchange(&a->reflections,reflections);
+    entrances(a,s);
+    if (step_speed>0 && s->char_count)
+        footfall(a,floor_at(s,s->chars[s->player_idx].pos),step_speed);
+}
+
+void za_audio_listen(za_audio *a, const za_scene *s, const za_camera_state *camera, f32 step_speed) {
+    if (!a || !a->enabled) return;
+    za_vec3 d=za_v3_sub(camera->aim,camera->eye);
+    if (d.x*d.x+d.z*d.z>.0001f) a->right=za_v3_norm(za_v3(-d.z,0,d.x));
+    za_audio_update(a,s,camera->eye,step_speed);
 }

@@ -1,4 +1,4 @@
-"""Build the playable Asterfall district from the engine's own mesh primitives."""
+"""Build the playable Shiomi district from the engine's own mesh primitives."""
 import argparse
 from math import pi
 from pathlib import Path
@@ -217,7 +217,7 @@ def build(root, mesh_only=False):
     for district in (waterfront, market, crown, glass_quay, gardens, skyline):
         district(city)
     city.save()
-    print(f"Built Asterfall in {perf_counter()-start:.2f} seconds.")
+    print(f"Built Shiomi in {perf_counter()-start:.2f} seconds.")
 
 
 if __name__ == "__main__":

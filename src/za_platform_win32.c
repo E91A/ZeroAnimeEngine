@@ -202,6 +202,7 @@ void za_config_default(za_config *cfg) {
     cfg->mcp_port = 0;
     cfg->headless = false;
     cfg->no_sound = false;
+    cfg->levels = (za_audio_levels){1,1,1,1};
     cfg->rt_enabled = true;
     copy_str(cfg->scene_path, sizeof(cfg->scene_path), "assets/scenes/nagisa_town.zascene");
     cfg->initial_mood = ZA_MOOD_DAY;
@@ -240,6 +241,17 @@ void za_config_parse_args(za_config *cfg, int argc, char **argv) {
             cfg->no_sound = true;
         } else if (strcmp(a, "--no-sound") == 0) {
             cfg->no_sound = true;
+        } else if (i+1 < argc && (!strcmp(a,"--music") || !strcmp(a,"--ambience") ||
+                                  !strcmp(a,"--effects") || !strcmp(a,"--voices"))) {
+            char *end;
+            const char *number=argv[++i];
+            long v=strtol(number,&end,10);
+            if (end==number || *end || v<0 || v>100) continue;
+            f32 volume=(f32)v*.01f;
+            if (!strcmp(a,"--music")) cfg->levels.music=volume;
+            if (!strcmp(a,"--ambience")) cfg->levels.ambience=volume;
+            if (!strcmp(a,"--effects")) cfg->levels.effects=volume;
+            if (!strcmp(a,"--voices")) cfg->levels.speech=volume;
         } else if (strcmp(a, "--directory") == 0) {
             cfg->directory = true;
         } else if (strcmp(a, "--play") == 0) {

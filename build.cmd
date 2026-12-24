@@ -29,7 +29,7 @@ if /I "%~1"=="debug" set "OPT=/Od /Zi /D_DEBUG"
 set "OUTPUT=build\ZeroAnimeEngine.exe"
 set "SOURCES=src\*.c"
 if /I "%~1"=="tour" (
-    set "OUTPUT=build\AsterfallTour.exe"
+    set "OUTPUT=build\ShiomiTour.exe"
     set "SOURCES=src\za_*.c tools\asterfall_tour.c"
 )
 if /I "%~1"=="test" (

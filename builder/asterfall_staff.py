@@ -1,4 +1,4 @@
-"""Public-facing residents of Asterfall. Positions use each room's local frame."""
+"""Public-facing residents of Shiomi. Positions use each room's local frame."""
 from math import atan2, pi
 
 from asterfall_rooms import world

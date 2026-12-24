@@ -88,6 +88,7 @@ static FILE *open_stream(void) {
 
 int main(int argc, char **argv) {
     const bool proof = argc >= 2 && !strcmp(argv[1], "--proof");
+    const bool audio_only = argc >= 2 && !strcmp(argv[1], "--audio");
     const bool portraits = proof && argc == 3 && !strcmp(argv[2], "--staff");
     const bool indoors = argc == 3 && !strcmp(argv[2], "--interiors");
     const walk_route *route = NULL;
@@ -95,8 +96,8 @@ int main(int argc, char **argv) {
         if (!strcmp(argv[2],routes[i].option)) route = routes+i;
     const bool realtime = route != NULL;
     const za_visit *script = route ? za_visits+route->id : NULL;
-    if (argc < 2 || (argc > 2 && !indoors && !realtime && !portraits) || (!proof && strcmp(argv[1], "--render"))) {
-        fprintf(stderr, "Use --proof or --render, optionally with --interiors, --ride, --visit, --loft, --court or --bridge.\n");
+    if (argc < 2 || (argc > 2 && !indoors && !realtime && !portraits) || (!audio_only && !proof && strcmp(argv[1], "--render"))) {
+        fprintf(stderr, "Use --audio, --proof or --render, optionally with --interiors, --ride, --visit, --loft, --court or --bridge.\n");
         return 2;
     }
     int result = 1;
@@ -117,23 +118,28 @@ int main(int argc, char **argv) {
     if (indoors || (script && !script->directory))
         snprintf(cfg.arrival, sizeof(cfg.arrival), "%s", indoors ? "bakery" : script->name);
     size_t size = (size_t)cfg.width * cfg.height * 4;
-    FILE *stream = proof ? NULL : open_stream();
-    u8 *frame = proof ? NULL : malloc(size);
-    REQUIRE(proof || (stream && frame));
+    FILE *stream = proof || audio_only ? NULL : open_stream();
+    u8 *frame = proof || audio_only ? NULL : malloc(size);
+    REQUIRE(proof || audio_only || (stream && frame));
     REQUIRE(za_arena_init(&arena, 128u << 20) == ZA_OK);
     REQUIRE(za_arena_init(&upload, 128u << 20) == ZA_OK);
-    REQUIRE(za_renderer_create(&renderer, &arena, NULL, cfg.width, cfg.height, &cfg) == ZA_OK);
+    if (!audio_only) REQUIRE(za_renderer_create(&renderer, &arena, NULL, cfg.width, cfg.height, &cfg) == ZA_OK);
     REQUIRE(za_scene_load(&arena, &upload, &scene, "assets/scenes/asterfall.zascene") == ZA_OK);
     scene.rt_enabled = true;
-    REQUIRE(za_renderer_upload_scene(renderer, &scene) == ZA_OK);
+    if (!audio_only) REQUIRE(za_renderer_upload_scene(renderer, &scene) == ZA_OK);
     za_scene_finish_upload(&scene, &upload);
     za_anim_init_scene(&scene);
     REQUIRE(za_game_create(&game, &arena, &scene, &cfg) == ZA_OK);
-    if (realtime) {
+    if (realtime && !audio_only) {
         REQUIRE(za_ui_create(&ui, &arena, renderer) == ZA_OK);
+    }
+    if (!portraits) {
         REQUIRE(za_audio_create_offline(&mixer,&arena) == ZA_OK);
         char file[128];
-        snprintf(file,sizeof(file),"build/%s.pcm",route->prefix);
+        if (audio_only)
+            snprintf(file,sizeof(file),"build/Shiomi-%s.pcm",route ? script->name : indoors ? "interiors" : "skyline");
+        else
+            snprintf(file,sizeof(file),"build/%s.pcm",route ? route->prefix : indoors ? "doors/interiors" : "city/skyline");
         effects = fopen(file,"wb");
         REQUIRE(effects);
     }
@@ -181,7 +187,8 @@ int main(int argc, char **argv) {
     }
     const shot *list = route ? &visit : indoors ? interiors : tour;
     const u32 count = route ? 1u : indoors ? ZA_ARRAY_LEN(interiors) : ZA_ARRAY_LEN(tour);
-    u32 proof_index = 0;
+    u32 proof_index = 0, audio_ticks = 0, pause = 0;
+    f64 mix_time = 0;
     for (u32 j = 0; j < count; ++j) {
         const shot *cut = &list[j];
         const bool walk = cut->fov == 0;
@@ -192,7 +199,7 @@ int main(int argc, char **argv) {
         if (walk) za_game_set_camera_override(game, false, (za_vec3){0}, (za_vec3){0}, 0);
         za_input keys = {0};
         keys.keys[ZA_KEY_W] = walk;
-        for (u32 tick = 0; tick < ticks; ++tick) {
+        for (u32 tick = 0; tick < ticks; ) {
             f32 t = (f32)tick / (ticks - 1);
             t = za_lerp(t, t * t * (3 - 2 * t), .4f);
             if (!walk) za_game_set_camera_override(game, true, za_v3_lerp(cut->eye0, cut->eye1, t),
@@ -204,25 +211,46 @@ int main(int argc, char **argv) {
                 keys.mouse_dx = za_visit_turn(tick, 136, 222, .24f) / .0045f;
             }
             za_game_snapshot snap = {0};
-            scene.time_sec = (j * ticks + tick) * dt;
+            scene.time_sec = audio_ticks * dt;
             za_game_update(game, &scene, &cam, &keys, dt, mixer, &snap);
             za_camera_update_matrices(&cam, (f32)cfg.width / cfg.height);
             za_scene_cull(&scene, &cam);
             za_anim_update_scene(&scene, dt, snap.talking_npc_idx);
-            if (route) {
+            if (mixer) {
                 i16 samples[ZA_AUDIO_CH * (ZA_AUDIO_SR/60)];
-                za_audio_update(mixer,&scene,cam.eye,snap.step_triggered ? snap.step_speed_norm : 0.f);
+                u64 start=za_time_now();
+                za_audio_listen(mixer,&scene,&cam,snap.step_triggered ? snap.step_speed_norm : 0.f);
                 REQUIRE(za_audio_render(mixer,samples,ZA_AUDIO_SR/60));
+                mix_time+=za_time_diff_ms(start,za_time_now());
                 REQUIRE(fwrite(samples,sizeof(samples),1,effects)==1);
+                ++audio_ticks;
+            }
+            if (route) {
                 za_vec3 p = scene.chars[scene.player_idx].pos;
                 if (proof && (tick%60==0 || tick==ticks-1))
                     fprintf(stderr,"%u: %.2f %.2f %.2f, mode %u, %s\n",tick,p.x,p.y,p.z,snap.mode,
                             scene.player_room ? scene.player_room->name : "street");
                 REQUIRE(za_visit_on_course(script,tick,&scene,snap.mode));
             }
-            if (tick % stride) continue;
-            if (proof && (indoors || realtime ? tick % (realtime ? 30u : 40u) != 0 && tick != ticks-stride
-                                            : tick != 0 && tick != 120 && tick != 238)) continue;
+            /* Hold the idle frame before a scripted advance until the line
+               ends. The benchmark itself retains its fixed controller trace. */
+            u32 shot_tick=tick;
+            bool waiting=false;
+            if (snap.mode==ZA_MODE_DIALOGUE && route && tick+1<ticks) {
+                za_input next=script->input(tick+1);
+                if (next.keys_pressed[ZA_KEY_E]) {
+                    REQUIRE(audio_ticks<ticks+1200);
+                    if (!za_audio_offline_speaking(mixer)) ++pause;
+                    waiting=pause<=16;
+                }
+            }
+            if (!waiting) {
+                ++tick;
+                pause=0;
+            }
+            if (audio_only || shot_tick % stride) continue;
+            if (proof && (indoors || realtime ? shot_tick % (realtime ? 30u : 40u) != 0 && shot_tick != ticks-stride
+                                            : shot_tick != 0 && shot_tick != 120 && shot_tick != 238)) continue;
             za_renderer_render(renderer, &scene, &cam, (f32)stride * dt);
             if (ui) {
                 za_render_stats stats = {0};
@@ -240,6 +268,8 @@ int main(int argc, char **argv) {
             }
         }
     }
+    if (audio_ticks) fprintf(stderr,"[mix] %u ticks at 60 Hz, mean %.3f ms per tick\n",
+                             audio_ticks,mix_time/audio_ticks);
     result = 0;
 finish:
     if (stream && fclose(stream)) result = 1;

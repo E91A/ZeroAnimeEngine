@@ -321,7 +321,7 @@ static za_aabb instance_bounds(za_scene *scene, u32 i) {
         const f32 *base = scene->asset.instances[i].model;
         f32 t = scene->time_sec;
         za_vec3 shift = (flags & ZA_INST_RAIL)
-            ? za_v3(fmodf(11.0f * t + 130.0f, 260.0f) - 130.0f, 0.0f, 0.0f)
+            ? za_v3(za_express_offset(t), 0.0f, 0.0f)
             : za_v3(sinf(t * 0.065f) * 10.0f, sinf(t * 0.43f) * 0.65f, 0.0f);
         f32 *m = scene->inst_models[i].m;
         m[12] = base[12] + shift.x;

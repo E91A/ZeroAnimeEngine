@@ -654,7 +654,7 @@ static void za_ui_draw_directory(za_ui *ui, const za_scene *s, const za_director
                  19*l.scale,19*l.scale,za_hex(0x0B101D,.45f));
     map_box(ui,l,0,0,ZA_MAP_WIDTH,ZA_MAP_HEIGHT,19,paper);
     map_box(ui,l,35,29,25,3,1.5f,rust);
-    map_label(ui,l,73,24,"ASTERFALL  /  MAP",12,1.54f,rust);
+    map_label(ui,l,73,24,"SHIOMI  /  MAP",12,1.54f,rust);
     bool valid = za_valid_door_number(d,count);
     map_box(ui,l,265,14,100,31,9,d->digits ? ink : za_hex(0xF5EBDD,1));
     if (d->digits) {
@@ -746,15 +746,15 @@ static void za_ui_draw_title(za_ui *ui, const za_game_snapshot *snap, const za_u
     za_ui_text(ui, x + 41.0f, top - 4.8f, city ? "ZERO ANIME    /    CITY OF GATES" : "NAGISA COAST  |  SUMMER", 13.0f, 1.5f, 0.46f, sh_soft);
     za_ui_text(ui, x + 40.0f, top - 6.0f, city ? "ZERO ANIME    /    CITY OF GATES" : "NAGISA COAST  |  SUMMER", 13.0f, 1.5f, 0.46f, fg_soft);
 
-    za_ui_text(ui, x + 2.0f, top + 28.5f, city ? "ASTERFALL" : "ZERO ANIME", 54.0f, 3.0f, 0.45f, sh);
-    za_ui_text(ui, x, top + 26.0f, city ? "ASTERFALL" : "ZERO ANIME", 54.0f, 3.0f, 0.45f, fg);
+    za_ui_text(ui, x + 2.0f, top + 28.5f, city ? "SHIOMI" : "ZERO ANIME", 54.0f, 3.0f, 0.45f, sh);
+    za_ui_text(ui, x, top + 26.0f, city ? "SHIOMI" : "ZERO ANIME", 54.0f, 3.0f, 0.45f, fg);
     za_ui_rect(ui, x, top + 92.0f, 268.0f, 1.0f, 0.0f, za_hex(0xFAF6EFu, 0.42f));
     za_ui_text(ui, x + 1.0f, top + 107.2f, city ? "The old crown and the glass shore" : "Horimiya Coastal Engine", 16.0f, 1.0f, 0.47f, sh_soft);
     za_ui_text(ui, x, top + 106.0f, city ? "The old crown and the glass shore" : "Horimiya Coastal Engine", 16.0f, 1.0f, 0.47f, fg_soft);
 
     static const char *nums[6] = { "01", "02", "03", "04", "05", "06" };
     const char *labels[6] = {
-        city ? "Explore Asterfall" : "Explore Town",
+        city ? "Explore Shiomi" : "Explore Town",
         city ? "Market at Sunset" : "Golden Hour Vista",
         city ? "Glass Quay at Dusk" : "Dusk Street",
         rooms ? "Building directory   [M]" : "Controls",

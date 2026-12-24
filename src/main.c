@@ -102,7 +102,10 @@ int main(int argc, char **argv) {
     u64 t_upload = za_time_now();
     za_anim_init_scene(&scene);
 
-    za_audio_create(&audio, &arena, cfg.no_sound || cfg.headless);
+    if (za_is_asterfall(&scene)) za_platform_set_title(plat,"Shiomi | ZeroAnimeEngine");
+    za_result sound = za_audio_create(&audio, &arena, cfg.no_sound || cfg.headless);
+    za_audio_set_levels(audio,cfg.levels);
+    if (sound!=ZA_OK) za_log("[audio] output unavailable (%d)\n", (int)sound);
     if (za_game_create(&game, &arena, &scene, &cfg) != ZA_OK) {
         za_log("[za] game init failed\n");
         goto shutdown;
@@ -247,7 +250,7 @@ int main(int argc, char **argv) {
         f32 aspect = rh > 0 ? (f32)rw / (f32)rh : (16.0f / 9.0f);
         za_camera_update_matrices(&cam, aspect);
         za_scene_cull(&scene, &cam);
-        za_audio_update(audio, &scene, cam.eye, snap.step_triggered ? snap.step_speed_norm : 0.f);
+        za_audio_listen(audio, &scene, &cam, snap.step_triggered ? snap.step_speed_norm : 0.f);
         za_anim_update_scene(&scene, dt, snap.talking_npc_idx);
 
         u64 t_draw = profile ? za_time_now() : 0;

@@ -50,7 +50,7 @@ def main():
         from build_asterfall import build
         build(Path(ENGINE_ROOT))
     else:
-        print('[warning] Asterfall requires Pillow. Run Rebuild Asterfall.cmd with system Python.')
+        print('[warning] Shiomi requires Pillow. Run Rebuild Shiomi.cmd with system Python.')
     print("ZeroAnimeEngine asset build complete!")
 
 
